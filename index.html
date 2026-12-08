@@ -65,6 +65,18 @@
   .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 6px; }
   .toolbar button { background:#fff; border:2px solid #ddd; border-radius:20px; padding:6px 14px; cursor:pointer; font-weight:600; }
   @media print { .lang, .toolbar, .tabs, .provpick, .share, .retake, .runners, .cta, #intro, #quiz-stage { display:none !important; } body { background:#fff; } #result { padding:0; } .match { box-shadow:none; } }
+  .linkbtn { background:none; border:0; color:#fff; text-decoration:underline; cursor:pointer; font-size:1rem; margin-top:16px; }
+  .linkbtn.dark { color:var(--dark); margin:0 0 10px; }
+  .browse-wrap { max-width:900px; margin:0 auto; padding:30px 20px 10px; }
+  .browse-wrap .grid { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+  .tcard { text-align:left; }
+  .tcard .big { font-size:2rem; }
+  .tcard .row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .tcard button { border:2px solid #ddd; background:#fff; border-radius:20px; padding:4px 12px; cursor:pointer; font-weight:600; font-size:.9rem; }
+  .tcard button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .cmp { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 4px #0002; margin-top:18px; }
+  .cmp th, .cmp td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; vertical-align:top; font-size:.95rem; }
+  .cmp th { background:#f3f9f5; }
   .retake { background:none; border:0; color:#555; text-decoration:underline; cursor:pointer; margin:14px; }
 
   #roadmap { max-width:900px; margin:0 auto; padding:40px 20px 60px; }
@@ -95,6 +107,7 @@
   <h1 data-i="introTitle"></h1>
   <p data-i="introText"></p>
   <button class="btn" id="start" data-i="introBtn"></button>
+  <button class="linkbtn" id="browse-btn" data-i="browseBtn"></button>
   <div class="tiny" data-i="introTiny"></div>
 </header>
 
@@ -107,6 +120,16 @@
     <button class="back" id="back" data-i="back"></button>
   </div>
 </main>
+
+<section id="browse" hidden>
+  <div class="browse-wrap">
+    <button class="linkbtn dark" id="browse-back" data-i="browseBack"></button>
+    <h2 data-i="browseTitle"></h2>
+    <p data-i="browseSub"></p>
+    <div class="grid" id="browse-grid"></div>
+    <div id="compare"></div>
+  </div>
+</section>
 
 <section id="result" hidden></section>
 
@@ -160,6 +183,16 @@ const UI = {
   why: p("Why this fits you","Pourquoi ce métier te convient"),
   toResults: p("← Back to my results","← Retour à mes résultats"),
   print: p("🖨️ Print / save my plan","🖨️ Imprimer / sauvegarder mon plan"),
+  browseBtn: p("Already know your trade? Browse all trades","Tu connais déjà ton métier? Parcourir tous les métiers"),
+  browseBack: p("← Back to the quiz","← Retour au quiz"),
+  browseTitle: p("All trades","Tous les métiers"),
+  browseSub: p("Open a trade for its roadmap, or pick two to compare.","Ouvre un métier pour voir sa feuille de route, ou choisis-en deux pour les comparer."),
+  open: p("Open roadmap","Voir la feuille de route"),
+  compare: p("Compare","Comparer"),
+  comparing: p("✓ Comparing","✓ Comparé"),
+  backTrades: p("← Back to all trades","← Retour aux métiers"),
+  cmpDay: p("A typical day","Une journée typique"),
+  cmpTags: p("Good fit if you are","Pour toi si tu es"),
   langBtn: p("Français", "English"),
   hours: p("Open in a new tab", "S'ouvre dans un nouvel onglet")
 };
@@ -325,7 +358,7 @@ let view = 'intro', step = 0, answers = [], lastResult = null;
 let current = { key:null, prov:store.get('province') };
 let currentTab = 'trade';
 
-function show(ids){ ['intro','quiz-stage','result','roadmap','foot'].forEach(i => $(i).hidden = !ids.includes(i)); }
+function show(ids){ ['intro','quiz-stage','browse','result','roadmap','foot'].forEach(i => $(i).hidden = !ids.includes(i)); }
 function applyStatic(){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
@@ -394,7 +427,7 @@ function renderResult(){
     m.appendChild(w);
   }
   const go = document.createElement('button'); go.className = 'btn cta'; go.textContent = t('roadmapBtn');
-  go.onclick = () => openRoadmap(key);
+  go.onclick = () => { origin = 'result'; openRoadmap(key); };
   const sh = document.createElement('button'); sh.className = 'share'; sh.textContent = t('share');
   sh.onclick = async () => {
     const url = location.origin + location.pathname + '?lang=' + lang + '#' + key;
@@ -412,7 +445,7 @@ function renderResult(){
     runners.forEach(([k,pc]) => {
       const b = document.createElement('button'); b.className = 'runner';
       b.append(h('span', TRADES[k].e), h('span', tr(TRADES[k].n)), h('span', pc + '%'));
-      b.onclick = () => openRoadmap(k);
+      b.onclick = () => { origin = 'result'; openRoadmap(k); };
       run.appendChild(b);
     });
     r.appendChild(run);
@@ -540,12 +573,14 @@ const TABS = [
 
 function openRoadmap(key){
   current.key = key; view = 'roadmap'; currentTab = 'trade';
-  $('roadmap').hidden = false; $('foot').hidden = false;
+  if (origin !== 'browse') origin = 'result';
+  if (origin === 'browse') show(['roadmap','foot']); else { $('roadmap').hidden = false; $('foot').hidden = false; }
   buildRoadmap();
   $('roadmap').scrollIntoView({ behavior:'smooth' });
 }
 
 function buildRoadmap(){
+  $('to-results').textContent = origin === 'browse' ? t('backTrades') : t('toResults');
   $('rm-title').textContent = TRADES[current.key].e + ' ' + t('rmTitle', { t:tr(TRADES[current.key].n) });
   const sel = $('prov'); sel.innerHTML = '';
   sel.add(new Option(t('provPick'), ''));
@@ -569,15 +604,49 @@ function selectTab(id){
   pn.append(...TABS.find(x => x[0] === id)[2]());
 }
 
+/* ================= Browse & compare ================= */
+let picks = [];
+function renderBrowse(){
+  const g = $('browse-grid'); g.innerHTML = '';
+  Object.entries(TRADES).forEach(([k, x]) => {
+    const c = document.createElement('div'); c.className = 'card tcard';
+    c.append(h('div', x.e), h('h4', tr(x.n)), h('p', tr(x.blurb)));
+    c.firstChild.className = 'big';
+    const row = document.createElement('div'); row.className = 'row';
+    const o = h('button', t('open')); o.onclick = () => { origin = 'browse'; openRoadmap(k); };
+    const cb = h('button', picks.includes(k) ? t('comparing') : t('compare'));
+    if (picks.includes(k)) cb.className = 'on';
+    cb.onclick = () => { picks = picks.includes(k) ? picks.filter(v => v !== k) : [...picks.slice(-1), k]; renderBrowse(); };
+    row.append(o, cb); c.appendChild(row); g.appendChild(c);
+  });
+  const box = $('compare'); box.innerHTML = '';
+  if (picks.length === 2) {
+    const [a, b] = picks.map(k => TRADES[k]);
+    const tbl = document.createElement('table'); tbl.className = 'cmp';
+    const rows = [['', a.e + ' ' + tr(a.n), b.e + ' ' + tr(b.n)],
+      [t('training'), tr(a.years), tr(b.years)], [t('pay'), a.pay, b.pay], [t('demand'), tr(a.dem), tr(b.dem)],
+      [t('cmpDay'), tr(a.day), tr(b.day)], [t('cmpTags'), a.tags.map(tr).join(', '), b.tags.map(tr).join(', ')]];
+    rows.forEach((r, i) => { const tr_ = tbl.insertRow(); r.forEach(v => { const c = document.createElement(i === 0 ? 'th' : 'td'); c.textContent = v; tr_.appendChild(c); }); });
+    box.appendChild(tbl);
+  }
+}
+let origin = 'result';
+$('browse-btn').onclick = () => { view = 'browse'; picks = []; renderBrowse(); show(['browse']); window.scrollTo(0,0); };
+$('browse-back').onclick = () => { view = 'intro'; show(['intro']); };
+
 /* ================= Language toggle & boot ================= */
-$('to-results').onclick = () => { $('result').scrollIntoView({ behavior:'smooth' }); };
+$('to-results').onclick = () => {
+  if (origin === 'browse') { view = 'browse'; show(['browse']); window.scrollTo(0,0); }
+  else $('result').scrollIntoView({ behavior:'smooth' });
+};
 $('print').onclick = () => window.print();
 $('lang').onclick = () => {
   lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang);
   applyStatic();
   if (view === 'quiz') renderQ();
+  else if (view === 'browse') renderBrowse();
   else if (view === 'result') renderResult();
-  else if (view === 'roadmap') { renderResult(); buildRoadmap(); }
+  else if (view === 'roadmap') { if (lastResult) renderResult(); buildRoadmap(); }
 };
 
 applyStatic();
