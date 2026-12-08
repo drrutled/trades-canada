@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Find Your Trade – Skilled Trades in Canada</title>
 <meta property="og:title" content="Find your trade in 2 minutes">
 <meta property="og:description" content="Take the quiz, get matched with a skilled trade, then see your roadmap: school, funding, jobs and unions.">
@@ -14,9 +14,10 @@
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--dark); background:var(--bg); line-height:1.6; }
-  button, select { font-family:inherit; }
+  html { -webkit-text-size-adjust:100%; }
+  button, select { font-family:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   [hidden] { display:none !important; }
-  .stage { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px 20px; background:linear-gradient(135deg,var(--red),#8f1a12); color:#fff; }
+  .stage { min-height:100vh; min-height:100svh; padding-top:max(56px,env(safe-area-inset-top)); padding-bottom:max(32px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-left:20px; padding-right:20px; background:linear-gradient(135deg,var(--red),#8f1a12); color:#fff; }
   .stage h1 { font-size:clamp(2.2rem,7vw,4rem); margin:0 0 12px; line-height:1.1; }
   .stage p { max-width:560px; font-size:1.2rem; margin:0 auto 28px; }
   .emoji-row { font-size:2.4rem; letter-spacing:.4rem; margin-bottom:16px; }
@@ -76,6 +77,7 @@
   .tcard .row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
   .tcard button { border:2px solid #ddd; background:#fff; border-radius:20px; padding:4px 12px; cursor:pointer; font-weight:600; font-size:.9rem; }
   .tcard button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .cmpwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .cmp { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 4px #0002; margin-top:18px; }
   .cmp th, .cmp td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; vertical-align:top; font-size:.95rem; }
   .cmp th { background:#f3f9f5; }
@@ -100,7 +102,36 @@
   details { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:10px; box-shadow:0 1px 4px #0002; }
   summary { cursor:pointer; font-weight:600; }
   footer { text-align:center; padding:30px 20px; font-size:.9rem; color:#555; }
-  @media (max-width:480px) { .match { padding:22px 14px; } .opt { padding:14px; } .tabs { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; } .tabs button { white-space:nowrap; } }
+  @media (max-width:600px) {
+    .lang { top:max(10px,env(safe-area-inset-top)); right:10px; padding:8px 14px; }
+    .emoji-row { font-size:1.9rem; letter-spacing:.2rem; }
+    .stage p { font-size:1.05rem; }
+    .btn { padding:16px 28px; }
+    .linkbtn, .back { padding:12px 8px; }
+    .opt { padding:16px 14px; min-height:60px; }
+    .match { padding:22px 14px; }
+    #result { padding:56px 14px 10px; }
+    #roadmap, .browse-wrap { padding-left:14px; padding-right:14px; }
+    #roadmap > h2 { font-size:1.5rem; line-height:1.25; }
+    .provpick select { display:block; width:100%; margin:6px 0 0; min-height:46px; font-size:16px; }
+    .toolbar button, .tabs button, .tcard button, .share, .retake, .runner { min-height:44px; }
+    .toolbar { flex-direction:column; align-items:flex-start; }
+    .tabs { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin-left:-14px; margin-right:-14px; padding-left:14px; padding-right:14px; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tabs button { white-space:nowrap; flex:none; }
+    .browse-wrap .grid { grid-template-columns:1fr 1fr; gap:10px; }
+    .tcard { padding:12px; }
+    .tcard p { display:none; }
+    .tcard h4 { font-size:.95rem; min-height:2.6em; }
+    .tcard .row { flex-direction:column; }
+    .check li { padding:12px; }
+    .check input { width:24px; height:24px; }
+    summary { padding:6px 0; }
+    .facts { grid-template-columns:1fr 1fr; }
+    .cmp th, .cmp td { font-size:.85rem; padding:8px; min-width:130px; }
+    .cmp th:first-child, .cmp td:first-child { min-width:80px; }
+    footer { padding-bottom:max(30px,env(safe-area-inset-bottom)); }
+  }
 </style>
 </head>
 <body>
@@ -699,7 +730,7 @@ function renderBrowse(){
       [t('training'), tr(a.years), tr(b.years)], [t('pay'), a.pay, b.pay], [t('demand'), tr(a.dem), tr(b.dem)],
       [t('cmpDay'), tr(a.day), tr(b.day)], [t('cmpTags'), a.tags.map(tr).join(', '), b.tags.map(tr).join(', ')]];
     rows.forEach((r, i) => { const tr_ = tbl.insertRow(); r.forEach(v => { const c = document.createElement(i === 0 ? 'th' : 'td'); c.textContent = v; tr_.appendChild(c); }); });
-    box.appendChild(tbl);
+    const wrap = document.createElement('div'); wrap.className = 'cmpwrap'; wrap.appendChild(tbl); box.appendChild(wrap);
   }
 }
 let origin = 'result';
