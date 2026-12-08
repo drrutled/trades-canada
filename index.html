@@ -3,139 +3,310 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start a Skilled Trade in Canada</title>
+<title>Find Your Trade – Skilled Trades in Canada</title>
+<meta name="description" content="Take a 2-minute quiz to find the skilled trade that fits you, then get your roadmap: school, funding, jobs and unions.">
 <style>
-  :root { --red:#d52b1e; --dark:#1f2933; --bg:#f7f8fa; --accent:#0b6b3a; }
+  :root { --red:#d52b1e; --dark:#1f2933; --bg:#f7f8fa; --accent:#0b6b3a; --yellow:#ffc933; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:system-ui,Segoe UI,Arial,sans-serif; color:var(--dark); background:var(--bg); line-height:1.6; }
-  header.hero { background:linear-gradient(135deg,var(--red),#8f1a12); color:#fff; text-align:center; padding:72px 20px; }
-  .hero h1 { font-size:clamp(2rem,5vw,3.2rem); margin:0 0 12px; }
-  .hero p { max-width:620px; margin:0 auto 24px; font-size:1.15rem; }
-  .btn { display:inline-block; background:#fff; color:var(--red); padding:12px 28px; border-radius:8px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font-size:1rem; }
-  nav { position:sticky; top:0; background:#fff; box-shadow:0 1px 6px #0002; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; padding:10px; z-index:5; }
-  nav a { color:var(--dark); text-decoration:none; padding:6px 12px; border-radius:20px; font-size:.95rem; }
-  nav a:hover { background:#eee; }
-  section { max-width:900px; margin:0 auto; padding:56px 20px; }
-  h2 { font-size:1.8rem; margin-top:0; }
-  .step-num { display:inline-flex; width:36px; height:36px; border-radius:50%; background:var(--red); color:#fff; align-items:center; justify-content:center; font-weight:700; margin-right:10px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  [hidden] { display:none !important; }
+  .stage { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px 20px; background:linear-gradient(135deg,var(--red),#8f1a12); color:#fff; }
+  .stage h1 { font-size:clamp(2.2rem,7vw,4rem); margin:0 0 12px; line-height:1.1; }
+  .stage p { max-width:560px; font-size:1.2rem; margin:0 auto 28px; }
+  .emoji-row { font-size:2.4rem; letter-spacing:.4rem; margin-bottom:16px; }
+  .btn { display:inline-block; background:var(--yellow); color:#222; padding:14px 34px; border-radius:40px; font-weight:800; font-size:1.1rem; border:0; cursor:pointer; box-shadow:0 4px 0 #b8901a; transition:transform .1s; }
+  .btn:hover { transform:translateY(-2px); }
+  .tiny { font-size:.9rem; opacity:.85; margin-top:14px; }
+
+  #quiz { width:100%; max-width:640px; }
+  .bar { height:10px; background:#fff4; border-radius:6px; overflow:hidden; margin-bottom:8px; }
+  .bar i { display:block; height:100%; width:0; background:var(--yellow); transition:width .3s; }
+  .count { font-size:.9rem; opacity:.9; margin-bottom:18px; }
+  #quiz h2 { font-size:clamp(1.5rem,4.5vw,2.1rem); margin:0 0 22px; }
+  .opts { display:grid; gap:12px; }
+  .opt { display:flex; align-items:center; gap:14px; text-align:left; background:#fff; color:var(--dark); border:0; border-radius:14px; padding:16px 18px; font-size:1.05rem; cursor:pointer; box-shadow:0 3px 0 #0003; transition:transform .1s, background .15s; animation:pop .25s both; }
+  .opt:hover, .opt:focus-visible { transform:translateY(-2px) scale(1.01); background:#fff7d6; outline:none; }
+  .opt .e { font-size:1.9rem; }
+  @keyframes pop { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .back { margin-top:18px; background:none; border:0; color:#fffc; cursor:pointer; font-size:.95rem; text-decoration:underline; }
+
+  #result { background:var(--bg); color:var(--dark); padding:40px 20px 10px; text-align:center; }
+  .match { max-width:640px; margin:0 auto; background:#fff; border-radius:20px; padding:30px 22px; box-shadow:0 6px 24px #0002; border-top:8px solid var(--red); animation:pop .4s both; }
+  .match .big { font-size:4rem; }
+  .match h2 { font-size:2rem; margin:4px 0; }
+  .match .pct { color:var(--accent); font-weight:800; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0; }
+  .chip { background:#eef6f1; color:var(--accent); border-radius:20px; padding:4px 12px; font-size:.9rem; font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0; text-align:left; }
+  .facts div { background:var(--bg); border-radius:10px; padding:10px 12px; font-size:.92rem; }
+  .facts b { display:block; font-size:.78rem; text-transform:uppercase; color:#666; }
+  .runners { max-width:640px; margin:22px auto 0; text-align:left; }
+  .runners h3 { text-align:center; margin-bottom:8px; }
+  .runner { display:flex; align-items:center; gap:10px; background:#fff; border-radius:10px; padding:10px 14px; margin-bottom:8px; box-shadow:0 1px 4px #0002; cursor:pointer; border:0; width:100%; font-size:1rem; text-align:left; }
+  .runner:hover { background:#fff7d6; }
+  .runner span:last-child { margin-left:auto; color:var(--accent); font-weight:700; }
+  .cta { background:var(--red); color:#fff; box-shadow:0 4px 0 #8f1a12; }
+  .retake { background:none; border:0; color:#555; text-decoration:underline; cursor:pointer; margin:14px; }
+
+  #roadmap { max-width:900px; margin:0 auto; padding:40px 20px 60px; }
+  #roadmap > h2 { font-size:1.9rem; margin:0 0 6px; }
+  .tabs { position:sticky; top:0; z-index:5; background:var(--bg); display:flex; gap:6px; flex-wrap:wrap; padding:10px 0; margin-bottom:10px; }
+  .tabs button { border:2px solid #ddd; background:#fff; border-radius:20px; padding:6px 14px; cursor:pointer; font-size:.95rem; font-weight:600; }
+  .tabs button[aria-selected=true] { background:var(--red); border-color:var(--red); color:#fff; }
+  .panel h3 { margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
   .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 4px #0002; }
-  .card h3 { margin:0 0 6px; }
-  .tag { font-size:.8rem; color:var(--accent); font-weight:700; }
+  .card h4 { margin:0 0 6px; }
+  .card a, .panel a { color:var(--red); }
   details { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:10px; box-shadow:0 1px 4px #0002; }
   summary { cursor:pointer; font-weight:600; }
-  #quiz { background:#fff; padding:20px; border-radius:10px; box-shadow:0 1px 4px #0002; }
-  #quiz button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border:2px solid #ddd; background:#fff; border-radius:8px; cursor:pointer; font-size:1rem; }
-  #quiz button:hover { border-color:var(--red); }
-  #result { font-weight:700; color:var(--accent); }
   footer { text-align:center; padding:30px 20px; font-size:.9rem; color:#555; }
 </style>
 </head>
 <body>
-<header class="hero">
-  <h1>Start Your Career in the Trades 🇨🇦</h1>
-  <p>New to the skilled trades? Follow five simple steps from curiosity to your first apprenticeship job.</p>
-  <a class="btn" href="#step1">Get Started</a>
+
+<header class="stage" id="intro">
+  <div class="emoji-row" aria-hidden="true">⚡ 🔧 🪚 🔥 🚜</div>
+  <h1>Which trade is made for you?</h1>
+  <p>Answer 7 quick questions and we'll match you with the skilled trades that fit your personality. No sign-up. About 2 minutes.</p>
+  <button class="btn" id="start">Let's find out →</button>
+  <div class="tiny">Canada's trades pay while you learn 💰</div>
 </header>
 
-<nav>
-  <a href="#step1">1 Explore</a><a href="#step2">2 Requirements</a><a href="#step3">3 Find an Employer</a>
-  <a href="#step4">4 Register</a><a href="#step5">5 Learn &amp; Earn</a><a href="#faq">FAQ</a>
-</nav>
-
-<section id="step1">
-  <h2><span class="step-num">1</span>Explore the trades</h2>
-  <p>Canada has 300+ skilled trades. Popular starting points:</p>
-  <div class="grid">
-    <div class="card"><h3>Electrician</h3><span class="tag">Red Seal</span><p>Install and maintain electrical systems.</p></div>
-    <div class="card"><h3>Plumber</h3><span class="tag">Red Seal</span><p>Install piping, fixtures and heating systems.</p></div>
-    <div class="card"><h3>Carpenter</h3><span class="tag">Red Seal</span><p>Build and repair structures.</p></div>
-    <div class="card"><h3>Welder</h3><span class="tag">Red Seal</span><p>Join metals in construction and manufacturing.</p></div>
-    <div class="card"><h3>Automotive Service Tech</h3><span class="tag">Red Seal</span><p>Diagnose and repair vehicles.</p></div>
-    <div class="card"><h3>HVAC Technician</h3><span class="tag">Red Seal</span><p>Heating, cooling and refrigeration.</p></div>
+<main class="stage" id="quiz-stage" hidden>
+  <div id="quiz" aria-live="polite">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count" id="count"></div>
+    <h2 id="q"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back">← Back</button>
   </div>
-  <h3>Not sure? Try this quick quiz</h3>
-  <div id="quiz"></div>
+</main>
+
+<section id="result" hidden></section>
+
+<section id="roadmap" hidden>
+  <h2 id="rm-title">Your roadmap</h2>
+  <p>Everything you need to go from "interested" to "hired".</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panels"></div>
 </section>
 
-<section id="step2">
-  <h2><span class="step-num">2</span>Check the requirements</h2>
-  <ul>
-    <li>Usually a high school diploma or equivalent (some trades accept Grade 10–12).</li>
-    <li>Minimum age is typically 16 (varies by province).</li>
-    <li>Some trades need math, science, or a driver's licence.</li>
-    <li>Safety tickets such as WHMIS and Working at Heights are often required.</li>
-  </ul>
-  <p>Requirements vary by province, so check your provincial apprenticeship authority.</p>
-</section>
-
-<section id="step3">
-  <h2><span class="step-num">3</span>Find an employer (sponsor)</h2>
-  <p>An apprenticeship needs an employer who hires and trains you. Ways to find one:</p>
-  <ul>
-    <li>Job Bank (jobbank.gc.ca) – search "apprentice".</li>
-    <li>Local unions and training centres.</li>
-    <li>Pre-apprenticeship programs at colleges.</li>
-    <li>Contact local contractors directly with a short resume.</li>
-  </ul>
-</section>
-
-<section id="step4">
-  <h2><span class="step-num">4</span>Register as an apprentice</h2>
-  <p>Once hired, you and your employer register with your province or territory's apprenticeship office.</p>
-  <div class="grid">
-    <div class="card"><h3>Ontario</h3><p>Skilled Trades Ontario</p></div>
-    <div class="card"><h3>British Columbia</h3><p>SkilledTradesBC</p></div>
-    <div class="card"><h3>Alberta</h3><p>Apprenticeship and Industry Training</p></div>
-    <div class="card"><h3>Quebec</h3><p>Emploi-Québec / CCQ</p></div>
-    <div class="card"><h3>Other provinces</h3><p>Search "[province] apprenticeship"</p></div>
-  </div>
-</section>
-
-<section id="step5">
-  <h2><span class="step-num">5</span>Learn, earn, and get certified</h2>
-  <ul>
-    <li><b>On the job:</b> about 80–90% of training, paid.</li>
-    <li><b>In school:</b> several weeks per year of technical training.</li>
-    <li><b>Finish:</b> typically 2–5 years, then write your certification exam.</li>
-    <li><b>Red Seal:</b> pass the exam to work in any province or territory.</li>
-  </ul>
-  <p>Funding: ask about the Apprenticeship Incentive and Completion Grants, Employment Insurance during school, and tool grants.</p>
-</section>
-
-<section id="faq">
-  <h2>Frequently asked questions</h2>
-  <details><summary>Do I get paid while training?</summary>Yes. Apprentices earn wages, which increase as you progress.</details>
-  <details><summary>Can newcomers to Canada work in the trades?</summary>Yes. Foreign credentials can be assessed by the provincial apprenticeship authority; you may need a work permit.</details>
-  <details><summary>Are trades open to women?</summary>Absolutely. Many programs and grants support women in the trades.</details>
-  <details><summary>How much do tradespeople earn?</summary>Many Red Seal journeypersons earn $60,000–$100,000+ depending on trade and region.</details>
-</section>
-
-<footer>General information only. Confirm details with your provincial apprenticeship authority.</footer>
+<footer id="foot" hidden>General information only. Confirm details with your provincial apprenticeship authority.</footer>
 
 <script>
-const questions = [
-  { q: "What do you enjoy most?", a: [["Working with electricity & tech","Electrician / HVAC"],["Building things","Carpenter"],["Fixing machines","Automotive / Heavy Equipment Tech"],["Hands-on metal work","Welder"]] },
-  { q: "Where do you prefer to work?", a: [["Indoors","Electrician / Plumber"],["Outdoors","Carpenter / Heavy Equipment"],["A shop","Welder / Automotive"],["Mix of everything","HVAC"]] }
+const TRADES = {
+  electrician: { n:"Electrician", e:"⚡", blurb:"You'll wire homes, factories and power systems — the people who keep the lights on.", years:"4–5 yrs", pay:"$30–$50+/hr", tags:["Problem solver","Tech-minded","Detail-oriented"], dem:"Very high" },
+  plumber:     { n:"Plumber", e:"🚰", blurb:"You'll install and fix the water, gas and drainage systems every building depends on.", years:"5 yrs", pay:"$30–$50+/hr", tags:["Practical","Problem solver","Always in demand"], dem:"Very high" },
+  carpenter:   { n:"Carpenter", e:"🪚", blurb:"You'll turn plans into real structures — from framing houses to finishing fine cabinetry.", years:"4 yrs", pay:"$25–$45/hr", tags:["Builder","Creative","Outdoors"], dem:"High" },
+  welder:      { n:"Welder", e:"🔥", blurb:"You'll fuse metal for bridges, pipelines, ships and machines — skilled, precise, in demand.", years:"3 yrs", pay:"$28–$50+/hr", tags:["Precise","Hands-on","Steady hands"], dem:"High" },
+  auto:        { n:"Automotive Service Technician", e:"🚗", blurb:"You'll diagnose and fix modern vehicles — part mechanic, part computer detective.", years:"4 yrs", pay:"$25–$45/hr", tags:["Tech-minded","Problem solver","Shop-based"], dem:"High" },
+  hvac:        { n:"HVAC / Refrigeration Technician", e:"❄️", blurb:"You'll keep people comfortable and food safe with heating, cooling and refrigeration.", years:"4–5 yrs", pay:"$28–$45/hr", tags:["Tech-minded","Variety","Customer-facing"], dem:"Very high" },
+  heavy:       { n:"Heavy Equipment Operator", e:"🚜", blurb:"You'll run and maintain the big machines that build roads, mines and cities.", years:"2–3 yrs", pay:"$30–$55/hr", tags:["Outdoors","Big machines","Independent"], dem:"High" },
+  ironworker:  { n:"Ironworker", e:"🏗️", blurb:"You'll raise the steel frames of skyscrapers and bridges — for people who love heights.", years:"3 yrs", pay:"$32–$55/hr", tags:["Adventurous","Strong","Teamwork"], dem:"High" },
+  millwright:  { n:"Industrial Mechanic (Millwright)", e:"⚙️", blurb:"You'll install, maintain and repair the machinery that runs factories and plants.", years:"4–5 yrs", pay:"$33–$50+/hr", tags:["Mechanical","Problem solver","Indoors"], dem:"High" },
+  cook:        { n:"Cook / Baker", e:"🍳", blurb:"You'll create food for a living — a Red Seal trade that travels anywhere.", years:"2–3 yrs", pay:"$18–$35/hr", tags:["Creative","Fast-paced","Team player"], dem:"Moderate" }
+};
+
+// Each answer adds points to trades. Questions are about personality, not jargon.
+const QUESTIONS = [
+  { q:"It's Saturday. What sounds like the best time?", a:[
+    ["🔌","Taking something apart to see how it works",{electrician:2,auto:2,millwright:2,hvac:1}],
+    ["🏠","Building or fixing something for the house",{carpenter:2,plumber:2,electrician:1}],
+    ["🏞️","Anything outside — the bigger the better",{heavy:2,ironworker:2,carpenter:1,welder:1}],
+    ["🍕","Cooking for friends",{cook:3,hvac:1}]]},
+  { q:"Where do you want to work?", a:[
+    ["🏙️","Up high on a big construction site",{ironworker:3,electrician:1,carpenter:1}],
+    ["🛠️","In a shop where I have my own bay or bench",{welder:2,auto:3,millwright:1}],
+    ["🚐","Different place every day — homes, shops, buildings",{plumber:2,hvac:3,electrician:2}],
+    ["⛏️","Out in the field — mines, roads, remote sites",{heavy:3,millwright:1,welder:1}]]},
+  { q:"Pick your superpower:", a:[
+    ["🧠","Figuring out why something isn't working",{electrician:2,auto:2,hvac:2,millwright:2}],
+    ["🎯","Super steady hands and focus",{welder:3,electrician:1,cook:1}],
+    ["💪","Strength and stamina",{ironworker:3,carpenter:1,heavy:1,plumber:1}],
+    ["🎨","Making things look great",{carpenter:3,cook:2,welder:1}]]},
+  { q:"How do you like to work?", a:[
+    ["🤝","In a tight crew",{ironworker:2,carpenter:2,cook:2,plumber:1}],
+    ["🧍","Mostly on my own",{heavy:2,welder:2,auto:1,millwright:1}],
+    ["💬","Talking to customers and solving their problem",{hvac:3,plumber:2,electrician:2,auto:1}],
+    ["🔀","A bit of everything",{hvac:1,electrician:1,carpenter:1,millwright:1}]]},
+  { q:"How do you feel about tech and computers?", a:[
+    ["🤓","Love them — give me sensors and diagnostics",{auto:3,electrician:2,millwright:2,hvac:2}],
+    ["🙂","Fine, but I'd rather use my hands",{carpenter:2,welder:2,plumber:2,cook:1}],
+    ["🎮","I'd love to operate big machines with controls",{heavy:3,millwright:1,ironworker:1}],
+    ["😅","Not really my thing",{carpenter:1,ironworker:2,cook:2,plumber:1}]]},
+  { q:"How about heights, heat and tight spaces?", a:[
+    ["🪂","Heights? Bring it.",{ironworker:3,electrician:1,carpenter:1}],
+    ["🔥","I can handle heat and sparks",{welder:3,cook:2,millwright:1}],
+    ["🕳️","Crawlspaces and attics don't scare me",{plumber:2,hvac:2,electrician:2}],
+    ["🚫","Keep me comfortable on solid ground",{auto:2,heavy:2,millwright:2}]]},
+  { q:"What matters most in a career?", a:[
+    ["💵","Top pay as fast as possible",{ironworker:2,heavy:2,electrician:2,millwright:2}],
+    ["🔒","Job security — something that's always needed",{plumber:3,electrician:2,hvac:2}],
+    ["🧳","Freedom to travel and work anywhere",{welder:2,heavy:2,cook:3,ironworker:1}],
+    ["🚀","Start my own business someday",{carpenter:2,plumber:2,hvac:2,auto:2,electrician:1}]]}
 ];
-let i = 0, picks = [];
-const quiz = document.getElementById('quiz');
-function render() {
-  if (i >= questions.length) {
-    quiz.innerHTML = '<p>Trades to look into:</p><p id="result">' + picks.join(' • ') + '</p><button onclick="i=0;picks=[];render()">Retake</button>';
-    return;
-  }
-  const q = questions[i];
-  quiz.innerHTML = '<p><b>' + q.q + '</b></p>';
-  q.a.forEach(([label, trade]) => {
+
+const $ = id => document.getElementById(id);
+let step = 0, answers = [];
+
+function show(ids){ ['intro','quiz-stage','result','roadmap','foot'].forEach(i => $(i).hidden = !ids.includes(i)); }
+
+$('start').onclick = () => { step = 0; answers = []; show(['quiz-stage']); renderQ(); window.scrollTo(0,0); };
+$('back').onclick = () => { if (step === 0) { show(['intro']); return; } step--; answers.pop(); renderQ(); };
+
+function renderQ(){
+  const q = QUESTIONS[step];
+  $('bar').style.width = (step / QUESTIONS.length * 100) + '%';
+  $('count').textContent = 'Question ' + (step+1) + ' of ' + QUESTIONS.length;
+  $('q').textContent = q.q;
+  const box = $('opts'); box.innerHTML = '';
+  q.a.forEach(([emoji, label, pts], idx) => {
     const b = document.createElement('button');
-    b.textContent = label;
-    b.onclick = () => { picks.push(trade); i++; render(); };
-    quiz.appendChild(b);
+    b.className = 'opt'; b.style.animationDelay = (idx*60) + 'ms';
+    const e = document.createElement('span'); e.className = 'e'; e.textContent = emoji;
+    const t = document.createElement('span'); t.textContent = label;
+    b.append(e, t);
+    b.onclick = () => { answers.push(pts); step++; step < QUESTIONS.length ? renderQ() : finish(); };
+    box.appendChild(b);
   });
 }
-render();
+
+function finish(){
+  const scores = {};
+  Object.keys(TRADES).forEach(k => scores[k] = 0);
+  answers.forEach(a => Object.entries(a).forEach(([k,v]) => scores[k] += v));
+  const max = QUESTIONS.length * 3;
+  const ranked = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const pct = s => Math.min(99, Math.round(55 + s / max * 55));
+  renderResult(ranked[0][0], pct(ranked[0][1]), ranked.slice(1,4).map(([k,s]) => [k, pct(s)]));
+  show(['result']);
+  window.scrollTo(0,0);
+}
+
+function renderResult(key, pctVal, runners){
+  const t = TRADES[key];
+  const r = $('result'); r.innerHTML = '';
+  const m = document.createElement('div'); m.className = 'match';
+  m.innerHTML = '<div>🎉 Your top match</div><div class="big"></div><h2></h2><div class="pct"></div><p class="blurb"></p><div class="chips"></div><div class="facts"></div>';
+  m.querySelector('.big').textContent = t.e;
+  m.querySelector('h2').textContent = t.n;
+  m.querySelector('.pct').textContent = pctVal + '% match';
+  m.querySelector('.blurb').textContent = t.blurb;
+  t.tags.forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; m.querySelector('.chips').appendChild(c); });
+  [['Training', t.years],['Typical pay', t.pay],['Demand', t.dem]].forEach(([k,v]) => {
+    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = k;
+    d.append(b, v); m.querySelector('.facts').appendChild(d);
+  });
+  const go = document.createElement('button'); go.className = 'btn cta'; go.textContent = 'Show me how to become one →';
+  go.onclick = () => openRoadmap(key);
+  m.appendChild(go);
+  r.appendChild(m);
+
+  const run = document.createElement('div'); run.className = 'runners';
+  run.innerHTML = '<h3>Also a great fit</h3>';
+  runners.forEach(([k,p]) => {
+    const b = document.createElement('button'); b.className = 'runner';
+    const e = document.createElement('span'); e.textContent = TRADES[k].e;
+    const n = document.createElement('span'); n.textContent = TRADES[k].n;
+    const pc = document.createElement('span'); pc.textContent = p + '%';
+    b.append(e, n, pc);
+    b.onclick = () => openRoadmap(k);
+    run.appendChild(b);
+  });
+  r.appendChild(run);
+
+  const rt = document.createElement('button'); rt.className = 'retake'; rt.textContent = '↺ Retake the quiz';
+  rt.onclick = () => $('start').click();
+  r.appendChild(rt);
+}
+
+/* ---------- Roadmap: the full info, unlocked after the quiz ---------- */
+const PROVINCES = [
+  ["Ontario","Skilled Trades Ontario","https://www.skilledtradesontario.ca"],
+  ["British Columbia","SkilledTradesBC","https://skilledtradesbc.ca"],
+  ["Alberta","Apprenticeship and Industry Training","https://www.alberta.ca/apprenticeship-and-industry-training"],
+  ["Quebec","Emploi-Québec / CCQ","https://www.ccq.org"],
+  ["Other provinces","Search \"[province] apprenticeship\"",null]
+];
+
+function list(items){ const ul = document.createElement('ul'); items.forEach(i => { const li = document.createElement('li'); li.innerHTML = i; ul.appendChild(li); }); return ul; }
+function h(tag, text){ const e = document.createElement(tag); e.textContent = text; return e; }
+
+const TABS = {
+  "Requirements": () => [h('h3','What you need to start'), list([
+    "Usually a high school diploma or equivalent (some trades accept Grade 10–12).",
+    "Minimum age is typically 16 (varies by province).",
+    "Some trades need math, science, or a driver's licence.",
+    "Safety tickets such as WHMIS and Working at Heights are often required.",
+    "Requirements vary by province — check your provincial apprenticeship authority."])],
+  "School": () => [h('h3','Learning the trade'), list([
+    "<b>Pre-apprenticeship programs</b> at colleges let you try a trade and build skills before you're hired.",
+    "<b>Apprenticeship:</b> about 80–90% paid on-the-job training, plus several weeks of technical school each year.",
+    "<b>Finish:</b> typically 2–5 years, then write your certification exam.",
+    "<b>Red Seal:</b> pass the exam to work in any province or territory.",
+    "Look for a college or union training centre near you that offers your trade."])],
+  "Funding": () => [h('h3','Money to help you get started'), list([
+    "Apprenticeship Incentive Grant and Apprenticeship Completion Grant (federal).",
+    "Employment Insurance (EI) while you're in school.",
+    "Canada Apprentice Loans (interest-free) and tool grants.",
+    "Provincial bursaries and tax credits for tools and tuition.",
+    "Extra programs for women, Indigenous peoples, newcomers and youth in the trades.",
+    "Ask your provincial apprenticeship authority which grants apply to you."])],
+  "Jobs": () => [h('h3','Finding an employer (sponsor)'), list([
+    "An apprenticeship needs an employer who hires and trains you.",
+    "<a href=\"https://www.jobbank.gc.ca\" target=\"_blank\" rel=\"noopener\">Job Bank</a> – search \"apprentice\" plus your trade.",
+    "Local unions and training centres.",
+    "Pre-apprenticeship programs that connect you with employers.",
+    "Contact local contractors directly with a short resume."])],
+  "Unions": () => [h('h3','Union or non-union?'), list([
+    "<b>Union:</b> structured training, set wage scales, benefits and pensions, and hiring halls that place you on jobs.",
+    "<b>Non-union (open shop):</b> you apply directly to employers; pay and benefits vary by company.",
+    "Many trades have a local union and training centre — e.g. IBEW (electricians), UA (plumbers/pipefitters), Carpenters, Ironworkers, Operating Engineers.",
+    "Visit a union hall or training centre — many hold intake days or info sessions.",
+    "Either route leads to the same certification."])],
+  "Register": () => {
+    const g = document.createElement('div'); g.className = 'grid';
+    PROVINCES.forEach(([n,a,u]) => {
+      const c = document.createElement('div'); c.className = 'card'; c.appendChild(h('h4', n));
+      if (u) { const l = document.createElement('a'); l.href = u; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a; c.appendChild(l); }
+      else c.appendChild(h('p', a));
+      g.appendChild(c);
+    });
+    return [h('h3','Register as an apprentice'), h('p',"Once hired, you and your employer register with your province or territory's apprenticeship office."), g];
+  },
+  "FAQ": () => {
+    const out = [h('h3','Frequently asked questions')];
+    [["Do I get paid while training?","Yes. Apprentices earn wages, which increase as you progress."],
+     ["Can newcomers to Canada work in the trades?","Yes. Foreign credentials can be assessed by the provincial apprenticeship authority; you may need a work permit."],
+     ["Are trades open to women?","Absolutely. Many programs and grants support women in the trades."],
+     ["How much do tradespeople earn?","Many Red Seal journeypersons earn $60,000–$100,000+ depending on trade and region."]
+    ].forEach(([q,a]) => { const d = document.createElement('details'); d.appendChild(h('summary', q)); d.append(a); out.push(d); });
+    return out;
+  }
+};
+
+function openRoadmap(key){
+  const t = TRADES[key];
+  $('rm-title').textContent = t.e + ' Your roadmap: ' + t.n;
+  const tabs = $('tabs'); tabs.innerHTML = '';
+  Object.keys(TABS).forEach(name => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role','tab'); b.textContent = name;
+    b.onclick = () => selectTab(name);
+    tabs.appendChild(b);
+  });
+  selectTab('Requirements');
+  $('roadmap').hidden = false; $('foot').hidden = false;
+  $('roadmap').scrollIntoView({ behavior:'smooth' });
+}
+
+function selectTab(name){
+  [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.textContent === name));
+  const p = $('panels'); p.innerHTML = ''; p.className = 'panel';
+  p.append(...TABS[name]());
+}
 </script>
 </body>
 </html>
