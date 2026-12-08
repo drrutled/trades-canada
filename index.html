@@ -148,6 +148,19 @@
 <footer id="foot" hidden data-i="footer"></footer>
 
 <script>
+/* ================= Analytics (optional) =================
+   Set GOATCOUNTER to your GoatCounter site code (e.g. 'findyourtrade' for
+   findyourtrade.goatcounter.com) to enable cookie-free, anonymous counts.
+   Leave empty to disable: nothing is loaded or sent. */
+const GOATCOUNTER = '';
+if (GOATCOUNTER) {
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter = 'https://' + GOATCOUNTER + '.goatcounter.com/count';
+  document.head.appendChild(sc);
+}
+const track = name => { try { if (GOATCOUNTER && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path:name, title:name, event:true }); } catch (e) {} };
+
 /* ================= Language ================= */
 const store = {
   get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
@@ -182,7 +195,7 @@ const UI = {
   provLabel: p("📍 Your province or territory:", "📍 Ta province ou ton territoire :"),
   provPick: p("Select your province…", "Choisis ta province…"),
   pickProv: p("👆 Pick your province above to see your apprenticeship authority.", "👆 Choisis ta province ci-dessus pour voir ton organisme d'apprentissage."),
-  footer: p("General information only. Pay, training length and links are approximate and change often: confirm details with your provincial apprenticeship authority.", "Information générale seulement. Les salaires, durées de formation et liens sont approximatifs et changent souvent : confirme les détails auprès de ton organisme provincial d'apprentissage."),
+  footer: p("No cookies or personal data are collected. General information only. Pay, training length and links are approximate and change often: confirm details with your provincial apprenticeship authority.", "Aucun témoin ni donnée personnelle n'est recueilli. Information générale seulement. Les salaires, durées de formation et liens sont approximatifs et changent souvent : confirme les détails auprès de ton organisme provincial d'apprentissage."),
   why: p("Why this fits you","Pourquoi ce métier te convient"),
   toResults: p("← Back to my results","← Retour à mes résultats"),
   print: p("🖨️ Print / save my plan","🖨️ Imprimer / sauvegarder mon plan"),
@@ -388,7 +401,7 @@ function applyStatic(){
 }
 
 /* ================= Quiz flow ================= */
-$('start').onclick = () => { history.replaceState(null, '', location.pathname + location.search); step = 0; answers = []; view = 'quiz'; show(['quiz-stage']); renderQ(); window.scrollTo(0,0); };
+$('start').onclick = () => { track('quiz-start'); history.replaceState(null, '', location.pathname + location.search); step = 0; answers = []; view = 'quiz'; show(['quiz-stage']); renderQ(); window.scrollTo(0,0); };
 $('back').onclick = () => { if (step === 0) { view = 'intro'; show(['intro']); return; } step--; answers.pop(); renderQ(); };
 
 function renderQ(){
@@ -440,7 +453,7 @@ function finish(){
   const why = answers.filter(a => (a.pts[top] || 0) >= 2).sort((a,b) => b.pts[top] - a.pts[top]).slice(0,3).map(a => a.label);
   lastResult = { key:top, why, pct:pct(ranked[0][1]), all:ranked.map(([k,s]) => [k, pct(s)]), runners:ranked.slice(1,4).map(([k,s]) => [k, pct(s)]) };
   history.replaceState(null, '', location.pathname + location.search + '#' + lastResult.key);
-  view = 'result';
+  view = 'result'; track('result-' + top);
   renderResult(); show(['result']);
   window.scrollTo(0,0);
   $('result').querySelector('h2').focus();
@@ -475,6 +488,7 @@ function renderResult(){
     try {
       if (navigator.share) await navigator.share({ title:L('Find Your Trade','Trouve ton métier'), text:t('shareText', { t:tr(tr_.n) }), url });
       else { await navigator.clipboard.writeText(url); sh.textContent = t('copied'); }
+      track('share');
     } catch (e) {}
   };
   m.append(go, sh);
@@ -627,7 +641,7 @@ const TABS = [
 ];
 
 function openRoadmap(key){
-  current.key = key; view = 'roadmap'; currentTab = 'trade';
+  current.key = key; view = 'roadmap'; currentTab = 'trade'; track('roadmap-' + key);
   if (origin !== 'browse') origin = 'result';
   if (origin === 'browse') show(['roadmap','foot']); else { $('roadmap').hidden = false; $('foot').hidden = false; }
   buildRoadmap();
@@ -653,7 +667,7 @@ function buildRoadmap(){
 }
 
 function selectTab(id){
-  currentTab = id;
+  currentTab = id; track('tab-' + id);
   [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
   const pn = $('panels'); pn.innerHTML = ''; pn.className = 'panel';
   pn.append(...TABS.find(x => x[0] === id)[2]());
@@ -686,7 +700,7 @@ function renderBrowse(){
   }
 }
 let origin = 'result';
-$('browse-btn').onclick = () => { view = 'browse'; picks = []; renderBrowse(); show(['browse']); window.scrollTo(0,0); };
+$('browse-btn').onclick = () => { track('browse'); view = 'browse'; picks = []; renderBrowse(); show(['browse']); window.scrollTo(0,0); };
 $('browse-back').onclick = () => { view = 'intro'; show(['intro']); };
 
 /* ================= Language toggle & boot ================= */
@@ -696,7 +710,7 @@ $('to-results').onclick = () => {
 };
 $('print').onclick = () => window.print();
 $('lang').onclick = () => {
-  lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang);
+  lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang); track('lang-' + lang);
   applyStatic();
   if (view === 'quiz') renderQ();
   else if (view === 'browse') renderBrowse();
