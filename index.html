@@ -674,6 +674,32 @@ function checklist(){
   return ul;
 }
 
+/* ================= Gear / Amazon affiliate =================
+   Set AMAZON_TAG to your Amazon Associates tracking ID (e.g. 'yourname-20').
+   While empty, the Gear tab is hidden. Links go to amazon.ca searches. */
+const AMAZON_TAG = 'apprenticeh0f-20';
+const GEAR = {
+  electrician: ['Klein Tools electrician tool set','non-contact voltage tester','multimeter','wire strippers','tool belt electrician'],
+  plumber: ['pipe wrench','tubing cutter','plumber tool bag','basin wrench','pipe threader'],
+  carpenter: ['framing hammer','speed square','tape measure 25 ft','carpenter tool belt','cordless drill driver'],
+  welder: ['welding helmet auto darkening','welding gloves','welding jacket','chipping hammer','angle grinder'],
+  auto: ['mechanic tool set','OBD2 scanner','mechanic creeper','mechanic gloves','torque wrench'],
+  hvac: ['HVAC gauge manifold set','digital multimeter clamp','HVAC tool bag','flaring tool kit','refrigerant leak detector'],
+  heavy: ['steel toe work boots','high visibility vest','hard hat','safety glasses','work gloves'],
+  ironworker: ['ironworker tool belt','spud wrench','hard hat','fall protection harness','steel toe work boots'],
+  millwright: ['dial indicator set','machinist tool set','feeler gauge set','torque wrench','laser alignment'],
+  cook: ['chef knife set','non-slip kitchen shoes','chef uniform jacket','instant read thermometer','knife roll bag']
+};
+const COMMON_GEAR = ['CSA approved steel toe work boots','safety glasses','hard hat','work gloves','Carhartt work pants'];
+const amz = q => 'https://www.amazon.ca/s?k=' + encodeURIComponent(q) + '&tag=' + encodeURIComponent(AMAZON_TAG);
+const gearTab = () => {
+  const items = (GEAR[current.key] || []).concat(COMMON_GEAR);
+  const ul = document.createElement('ul');
+  [...new Set(items)].forEach(q => { const li = document.createElement('li'); const a = link('🛒 ' + q.charAt(0).toUpperCase() + q.slice(1), amz(q)); a.rel = 'noopener sponsored'; li.appendChild(a); ul.appendChild(li); });
+  const note = h('small', L('As an Amazon Associate I earn from qualifying purchases. Prices are the same for you.','En tant que partenaire Amazon, je réalise un bénéfice sur les achats admissibles. Les prix restent les mêmes pour toi.'));
+  return [h('h3', L('Gear for ' + tr(TRADES[current.key].n),'Équipement : ' + tr(TRADES[current.key].n))), h('p', L('Starter tools and safety gear apprentices commonly buy. Check what your employer or school supplies first, and ask what brands they require.','Outils de base et équipement de sécurité souvent achetés par les apprentis. Vérifie d\'abord ce que fournit ton employeur ou ton école.')), ul, note];
+};
+
 const TABS = [
   ['trade', p("Your trade","Ton métier"), () => {
     const x = TRADES[current.key];
@@ -702,6 +728,7 @@ const TABS = [
         search(tr(x.n) + ' ' + L('apprenticeship pre-apprenticeship college program','apprentissage préapprentissage collège programme') + ' ' + (pv ? tr(pv.n) : 'Canada'))]]),
       authBlock()];
   }],
+  ['gear', p("Gear","Équipement"), gearTab],
   ['funding', p("Funding","Financement"), () => [h('h3', L('Money to help you get started','De l\'aide financière pour commencer')), list([
     L("Apprenticeship Incentive Grant and Apprenticeship Completion Grant (federal).","Subvention incitative aux apprentis et subvention d'achèvement de la formation d'apprenti (fédérales)."),
     L("Employment Insurance (EI) while you're in school.","Assurance-emploi (AE) pendant tes périodes d'école."),
@@ -773,7 +800,7 @@ function buildRoadmap(){
   sel.value = current.prov;
   sel.onchange = () => { current.prov = sel.value; store.set('province', sel.value); selectTab(currentTab); };
   const tabs = $('tabs'); tabs.innerHTML = '';
-  TABS.forEach(([id, label]) => {
+  TABS.filter(x => x[0] !== 'gear' || AMAZON_TAG).forEach(([id, label]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role','tab'); b.dataset.tab = id; b.textContent = tr(label);
     b.onclick = () => selectTab(id);
