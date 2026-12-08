@@ -107,6 +107,15 @@
   details { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:10px; box-shadow:0 1px 4px #0002; }
   summary { cursor:pointer; font-weight:600; }
   footer { text-align:center; padding:30px 20px; font-size:.9rem; color:#555; }
+  .join { max-width:640px; margin:18px auto; box-sizing:border-box; background:linear-gradient(135deg,#1c1c1c,#3a1a1a); color:#fff; border-radius:16px; padding:20px; text-align:left; box-shadow:0 6px 20px rgba(0,0,0,.2); }
+  .join h3 { margin:0 0 6px; font-size:1.25rem; } .join p { margin:0 0 12px; color:#ddd; }
+  .join .perks { list-style:none; padding:0; margin:0 0 14px; display:grid; gap:6px; } .join .perks li { font-size:.95rem; }
+  .join form { display:grid; gap:10px; } .join input, .join select { padding:12px; border-radius:10px; border:0; font:inherit; font-size:16px; width:100%; box-sizing:border-box; }
+  .join button.go { background:#ffc800; color:#1c1c1c; border:0; border-radius:10px; padding:14px; font:inherit; font-weight:700; cursor:pointer; min-height:44px; }
+  .join h3 { font-size:1.1rem; } .join p { font-size:.95rem; }
+  .join small { color:#bbb; }
+  .pbar { height:12px; background:#444; border-radius:8px; overflow:hidden; margin:10px 0 4px; } .pbar i { display:block; height:100%; background:linear-gradient(90deg,#ffc800,#ff7a00); transition:width .4s; }
+  .lvl { display:inline-block; background:#ffc800; color:#1c1c1c; font-weight:700; border-radius:20px; padding:3px 12px; font-size:.85rem; }
   @media (max-width:600px) {
     .lang { top:max(10px,env(safe-area-inset-top)); right:10px; padding:8px 14px; }
     .emoji-row { font-size:1.9rem; letter-spacing:.2rem; }
@@ -132,7 +141,7 @@
     .check li { padding:12px; }
     .check input { width:24px; height:24px; }
     summary { padding:6px 0; }
-    .facts { grid-template-columns:1fr 1fr; }
+    .facts { grid-template-columns:repeat(3,1fr); } .facts div { padding:8px; font-size:.82rem; } .match { padding:22px 16px; } .match .big { font-size:3rem; }
     .cmp th, .cmp td { font-size:.85rem; padding:8px; min-width:130px; }
     .cmp th:first-child, .cmp td:first-child { min-width:80px; }
     footer { padding-bottom:max(30px,env(safe-area-inset-bottom)); }
@@ -215,7 +224,7 @@ const p = (en, fr) => ({ en, fr });
 
 const UI = {
   introTitle: p("Which trade is made for you?", "Quel métier est fait pour toi?"),
-  introText: p("Answer {n} quick questions and we'll match you with the skilled trades that fit your personality. No sign-up. About 2 minutes.", "Réponds à {n} questions rapides et on te propose les métiers spécialisés qui te ressemblent. Sans inscription. Environ 2 minutes."),
+  introText: p("Answer {n} quick questions and we'll match you with the skilled trades that fit your personality. No sign-up needed. About 2 minutes.", "Réponds à {n} questions rapides et on te propose les métiers spécialisés qui te ressemblent. Sans inscription. Environ 2 minutes."),
   introBtn: p("Let's find out →", "Allons-y →"),
   introTiny: p("Canada's trades pay while you learn 💰", "Dans les métiers, on est payé pendant qu'on apprend 💰"),
   back: p("← Back", "← Retour"),
@@ -558,10 +567,59 @@ function renderResult(){
     d.appendChild(bb);
     r.appendChild(d);
   }
+  r.appendChild(joinCard());
   const rt = document.createElement('button'); rt.className = 'retake'; rt.textContent = t('retake');
   rt.onclick = () => $('start').click();
   r.appendChild(rt);
 }
+
+/* ================= Join / profile ================= */
+// Set SIGNUP_URL to a form endpoint (e.g. https://formspree.io/f/xxxx) to receive sign-ups by email.
+const SIGNUP_URL = '';
+const LEVELS = [p('Curious','Curieux'), p('Explorer','Explorateur'), p('Trade-curious pro','Presque prêt'), p('Job-ready','Prêt à postuler'), p('Apprentice-ready','Prêt pour l\'apprentissage')];
+const stepsDone = () => { try { return JSON.parse(store.get('steps') || '[]').length; } catch (e) { return 0; } };
+const getProfile = () => { try { return JSON.parse(store.get('profile') || 'null'); } catch (e) { return null; } };
+function progressBits(){
+  const n = stepsDone(), tot = STEPS.length, lv = Math.min(LEVELS.length - 1, Math.floor(n / tot * (LEVELS.length - 1) + (n === tot ? 0 : 0)));
+  return { n, tot, pct: Math.round(n / tot * 100), lv: n === tot ? LEVELS.length - 1 : lv };
+}
+function joinCard(){
+  const c = document.createElement('div'); c.className = 'join';
+  const pr = getProfile();
+  if (pr) {
+    const b = progressBits();
+    c.innerHTML = '<h3></h3><span class="lvl"></span><div class="pbar"><i></i></div><small></small>';
+    c.querySelector('h3').textContent = L('Hey ' + pr.name + ' 👋','Salut ' + pr.name + ' 👋');
+    c.querySelector('.lvl').textContent = '🏅 ' + tr(LEVELS[b.lv]);
+    c.querySelector('.pbar i').style.width = b.pct + '%';
+    c.querySelector('small').textContent = L(b.n + ' of ' + b.tot + ' steps done — keep going to unlock the next level.', b.n + ' étapes sur ' + b.tot + ' — continue pour passer au niveau suivant.');
+    c.dataset.live = '1';
+    return c;
+  }
+  c.innerHTML = '<h3></h3><p></p><button class="go open" type="button"></button><div class="jx" hidden><ul class="perks"></ul><form><input name="name" required autocomplete="given-name"><input name="email" type="email" required autocomplete="email"><select name="stage"></select><button class="go" type="submit"></button><small></small></form></div>';
+  c.querySelector('h3').textContent = L('🔥 Join Find Your Trade','🔥 Rejoins Trouve ton métier');
+  c.querySelector('p').textContent = L('Grad? Get your free Grad Starter Pack: saved plan, levels, funding alerts.','Diplômé? Reçois ta trousse de départ gratuite : plan sauvegardé, niveaux, alertes de financement.');
+  const ob = c.querySelector('.open'); ob.textContent = L('Join free →','Rejoindre gratuitement →');
+  ob.onclick = () => { c.querySelector('.jx').hidden = false; ob.hidden = true; c.querySelector('input').focus(); };
+  [L('💼 Hiring and apprenticeship leads near you','💼 Pistes d\'emploi et d\'apprentissage près de toi'), L('💰 Funding and grants reminders','💰 Rappels de financement et subventions')]
+    .forEach(x => { const li = document.createElement('li'); li.textContent = x; c.querySelector('.perks').appendChild(li); });
+  const f = c.querySelector('form');
+  f.name.placeholder = L('First name','Prénom'); f.email.placeholder = L('Email','Courriel');
+  [['', L('Where are you at?','Où en es-tu?')], ['hs', L('Finishing high school','Fin du secondaire')], ['grad', L('Just graduated','Récemment diplômé')], ['change', L('Changing careers','Changement de carrière')], ['other', L('Other','Autre')]]
+    .forEach(([v, tx]) => { const o = document.createElement('option'); o.value = v; o.textContent = tx; f.stage.appendChild(o); });
+  f.querySelector('button').textContent = L('Get my Grad Starter Pack →','Obtenir ma trousse de départ →');
+  f.querySelector('small').textContent = L('Free. No spam. Your info stays on this device unless you join.','Gratuit. Pas de pourriel. Tes données restent sur cet appareil.');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const data = { name: f.name.value.trim(), email: f.email.value.trim(), stage: f.stage.value, trade: current.key || (lastResult && lastResult.key) || '', province: current.prov || '', lang };
+    store.set('profile', JSON.stringify(data));
+    if (SIGNUP_URL) { try { await fetch(SIGNUP_URL, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(data) }); } catch (err) {} }
+    track('signup');
+    c.replaceWith(joinCard());
+  };
+  return c;
+}
+function refreshJoin(){ document.querySelectorAll('.join[data-live]').forEach(o => o.replaceWith(joinCard())); }
 
 /* ================= Roadmap ================= */
 const authBlock = () => {
@@ -591,7 +649,7 @@ function checklist(){
   STEPS.forEach((s, i) => {
     const li = document.createElement('li'); const lab = document.createElement('label');
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = done.includes(i);
-    cb.onchange = () => { done = cb.checked ? [...new Set([...done, i])] : done.filter(x => x !== i); store.set('steps', JSON.stringify(done)); };
+    cb.onchange = () => { done = cb.checked ? [...new Set([...done, i])] : done.filter(x => x !== i); store.set('steps', JSON.stringify(done)); refreshJoin(); };
     lab.append(cb, ' ' + tr(s)); li.appendChild(lab); ul.appendChild(li);
   });
   return ul;
@@ -606,7 +664,7 @@ const TABS = [
         L('Most of these trades are <b>Red Seal</b>, so your certificate works across Canada.','La plupart de ces métiers sont <b>Sceau rouge</b> : ton certificat est valide partout au Canada.')]),
       h('h4', L('Tickets you may need','Cartes et certificats possibles')), list(x.tickets.map(tr))];
   }],
-  ['steps', p("Next steps","Prochaines étapes"), () => [h('h3', L('Your step-by-step plan','Ton plan étape par étape')), h('p', L('Tick things off as you go. Your progress is saved on this device.','Coche au fur et à mesure. Ta progression est sauvegardée sur cet appareil.')), checklist()]],
+  ['steps', p("Next steps","Prochaines étapes"), () => [h('h3', L('Your step-by-step plan','Ton plan étape par étape')), h('p', L('Tick things off as you go. Your progress is saved on this device.','Coche au fur et à mesure. Ta progression est sauvegardée sur cet appareil.')), checklist(), joinCard()]],
   ['req', p("Requirements","Exigences"), () => [h('h3', L('What you need to start','Ce qu\'il faut pour commencer')), list([
     L("Usually a high school diploma or equivalent (some trades accept Grade 10–12).","Habituellement un diplôme d'études secondaires ou l'équivalent (certains métiers acceptent de la 10e à la 12e année)."),
     L("Minimum age is typically 16 (varies by province).","L'âge minimum est généralement de 16 ans (varie selon la province)."),
