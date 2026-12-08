@@ -6,7 +6,12 @@
 <title>Find Your Trade – Skilled Trades in Canada</title>
 <meta property="og:title" content="Find your trade in 2 minutes">
 <meta property="og:description" content="Take the quiz, get matched with a skilled trade, then see your roadmap: school, funding, jobs and unions.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔧%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Your Trade">
 <meta name="theme-color" content="#d52b1e">
 <meta name="description" content="Take a 2-minute quiz to find the skilled trade that fits you, then get your roadmap: school, funding, jobs and unions.">
 <style>
@@ -751,6 +756,11 @@ $('lang').onclick = () => {
   else if (view === 'result') renderResult();
   else if (view === 'roadmap') { if (lastResult) renderResult(); buildRoadmap(); }
 };
+
+// Offline support + installable app. Only on https/localhost.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
 applyStatic();
 // Open a shared result link like /#electrician
