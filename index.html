@@ -54,7 +54,10 @@
   .tabs { position:sticky; top:0; z-index:5; background:var(--bg); display:flex; gap:6px; flex-wrap:wrap; padding:10px 0; margin-bottom:10px; }
   .tabs button { border:2px solid #ddd; background:#fff; border-radius:20px; padding:6px 14px; cursor:pointer; font-size:.95rem; font-weight:600; }
   .tabs button[aria-selected=true] { background:var(--red); border-color:var(--red); color:#fff; }
+  .provpick { display:block; margin:8px 0 4px; font-weight:600; }
+  .provpick select { font-size:1rem; padding:8px 10px; border-radius:8px; border:2px solid #ddd; margin-left:6px; max-width:100%; }
   .panel h3 { margin-top:0; }
+  .panel h4 { margin:16px 0 4px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
   .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 4px #0002; }
   .card h4 { margin:0 0 6px; }
@@ -89,6 +92,7 @@
 <section id="roadmap" hidden>
   <h2 id="rm-title">Your roadmap</h2>
   <p>Everything you need to go from "interested" to "hired".</p>
+  <label class="provpick">📍 Your province or territory: <select id="prov" aria-label="Province or territory"></select></label>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panels"></div>
 </section>
@@ -223,59 +227,114 @@ function renderResult(key, pctVal, runners){
 }
 
 /* ---------- Roadmap: the full info, unlocked after the quiz ---------- */
-const PROVINCES = [
-  ["Ontario","Skilled Trades Ontario","https://www.skilledtradesontario.ca"],
-  ["British Columbia","SkilledTradesBC","https://skilledtradesbc.ca"],
-  ["Alberta","Apprenticeship and Industry Training","https://www.alberta.ca/apprenticeship-and-industry-training"],
-  ["Quebec","Emploi-Québec / CCQ","https://www.ccq.org"],
-  ["Other provinces","Search \"[province] apprenticeship\"",null]
-];
+const search = q => 'https://duckduckgo.com/?q=' + encodeURIComponent(q);
+
+// Where a URL isn't hard-coded, link a search for the authority so links never go stale.
+const PROVINCES = {
+  ON: { n:"Ontario", auth:"Skilled Trades Ontario", url:"https://www.skilledtradesontario.ca",
+        note:"Some trades are compulsory in Ontario: you must be a registered apprentice or certified to work in them." },
+  BC: { n:"British Columbia", auth:"SkilledTradesBC", url:"https://skilledtradesbc.ca",
+        note:"BC has compulsory trades (like electrician and plumber) that require registration or certification." },
+  AB: { n:"Alberta", auth:"Alberta Apprenticeship and Industry Training", url:"https://www.alberta.ca/apprenticeship-and-industry-training",
+        note:"Alberta apprenticeships are employer-driven: find a sponsor first, then register." },
+  SK: { n:"Saskatchewan", auth:"Saskatchewan Apprenticeship and Trade Certification Commission (SATCC)", url:"https://saskapprenticeship.ca" },
+  MB: { n:"Manitoba", auth:"Apprenticeship Manitoba", url:"https://www.gov.mb.ca/wd/apprenticeship/" },
+  QC: { n:"Quebec", auth:"Commission de la construction du Québec (CCQ) and Emploi-Québec", url:"https://www.ccq.org",
+        note:"Construction trades in Quebec go through the CCQ, which issues the competency card you need to work on site. French is the main language of instruction." },
+  NB: { n:"New Brunswick", auth:"Apprenticeship and Occupational Certification (Skilled Trades NB)" },
+  NS: { n:"Nova Scotia", auth:"Nova Scotia Apprenticeship Agency", url:"https://nsapprenticeship.ca" },
+  PE: { n:"Prince Edward Island", auth:"PEI Apprenticeship Program" },
+  NL: { n:"Newfoundland and Labrador", auth:"Apprenticeship and Trades Certification Division" },
+  YT: { n:"Yukon", auth:"Yukon Apprenticeship Program" },
+  NT: { n:"Northwest Territories", auth:"Apprenticeship, Trade and Occupation Certification (ATOC)" },
+  NU: { n:"Nunavut", auth:"Apprenticeship, Trade and Occupations Certification" }
+};
+
+// Unions are only listed where a national site is well known.
+const DETAIL = {
+  electrician: { day:"Reading blueprints, running conduit and cable, installing panels and lighting, and troubleshooting faults.", learn:["Electrical code and safety","Wiring and circuits","Motors, controls and blueprints"], tickets:["WHMIS","Working at Heights","Fall protection"], unions:[["IBEW Canada","https://www.ibew.ca"]] },
+  plumber:     { day:"Installing pipes and fixtures, fixing leaks and blockages, and working with gas and heating systems.", learn:["Plumbing code","Pipe fitting and soldering","Drainage, water supply and gas"], tickets:["WHMIS","Confined space (often)","Working at Heights"], unions:[["UA – Plumbers, Pipefitters and Service Techs","https://www.ua.org"]] },
+  carpenter:   { day:"Measuring, cutting and assembling framing, forms, stairs, doors and finishes from plans.", learn:["Blueprint reading","Framing and formwork","Finish carpentry"], tickets:["WHMIS","Working at Heights","First aid"], unions:[["Carpenters Union (UBC)","https://www.carpenters.org"]] },
+  welder:      { day:"Preparing metal, setting up equipment and joining parts using processes like MIG, TIG and stick.", learn:["Welding processes","Metallurgy and blueprints","Inspection and testing"], tickets:["WHMIS","Hot work","Fall protection"], unions:[["Ironworkers","https://www.ironworkers.org"],["UA","https://www.ua.org"]] },
+  auto:        { day:"Diagnosing with scan tools, repairing brakes, engines and electrical systems, and servicing vehicles.", learn:["Engine and drivetrain repair","Electrical and diagnostics","Brakes, steering and suspension"], tickets:["WHMIS","Driver's licence (usually needed)","Refrigerant handling"], unions:[["Unifor","https://www.unifor.org"]] },
+  hvac:        { day:"Installing and servicing furnaces, air conditioners and refrigeration, and diagnosing system faults.", learn:["Heating and cooling systems","Refrigeration cycles","Controls and airflow"], tickets:["WHMIS","Refrigerant handling","Gas fitter (often separate)"], unions:[["UA","https://www.ua.org"],["SMART Union","https://www.smart-union.org"]] },
+  heavy:       { day:"Operating excavators, dozers and loaders, doing daily machine checks and moving earth safely.", learn:["Machine operation","Grade and site layout","Maintenance and safety"], tickets:["WHMIS","Ground disturbance","Driver's licence (often)"], unions:[["International Union of Operating Engineers","https://www.iuoe.org"]] },
+  ironworker:  { day:"Rigging and raising steel beams, bolting or welding them in place, and placing rebar.", learn:["Rigging and hoisting","Structural steel erection","Reinforcing steel"], tickets:["WHMIS","Fall protection","Rigging and signalling"], unions:[["Ironworkers","https://www.ironworkers.org"]] },
+  millwright:  { day:"Installing and aligning machinery, doing preventive maintenance and repairing production equipment.", learn:["Precision alignment","Hydraulics and pneumatics","Welding and rigging basics"], tickets:["WHMIS","Lockout/tagout","Confined space"], unions:[["Carpenters Union (UBC)","https://www.carpenters.org"]] },
+  cook:        { day:"Prepping ingredients, cooking to order, managing kitchen station timing and food safety.", learn:["Knife skills and cooking methods","Menu and kitchen management","Food safety"], tickets:["Food Handler certificate","WHMIS"], unions:[] }
+};
 
 function list(items){ const ul = document.createElement('ul'); items.forEach(i => { const li = document.createElement('li'); li.innerHTML = i; ul.appendChild(li); }); return ul; }
 function h(tag, text){ const e = document.createElement(tag); e.textContent = text; return e; }
+function link(text, url){ const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; }
+
+const store = {
+  get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+let current = { key:null, prov:store.get('province') };
+let currentTab = 'Your trade';
+
+function provNote(){ const p = PROVINCES[current.prov]; return p && p.note ? ['<b>' + p.n + ':</b> ' + p.note] : []; }
+
+function authBlock(){
+  const p = PROVINCES[current.prov];
+  const c = document.createElement('div'); c.className = 'card';
+  if (!p) { c.appendChild(h('p','👆 Pick your province above to see your apprenticeship authority.')); return c; }
+  c.appendChild(h('h4', p.n));
+  c.appendChild(link(p.auth, p.url || search(p.auth + ' ' + p.n + ' apprenticeship')));
+  return c;
+}
 
 const TABS = {
+  "Your trade": () => {
+    const t = TRADES[current.key], d = DETAIL[current.key];
+    return [h('h3', t.n), h('p', t.blurb), h('h4','A typical day'), h('p', d.day), h('h4',"What you'll learn"), list(d.learn),
+      h('h4','Quick facts'), list(['Apprenticeship: <b>' + t.years + '</b>', 'Typical pay: <b>' + t.pay + '</b>', 'Demand: <b>' + t.dem + '</b>', 'Most of these trades are <b>Red Seal</b>, so your certificate works across Canada.']),
+      h('h4','Tickets you may need'), list(d.tickets)];
+  },
   "Requirements": () => [h('h3','What you need to start'), list([
     "Usually a high school diploma or equivalent (some trades accept Grade 10–12).",
     "Minimum age is typically 16 (varies by province).",
     "Some trades need math, science, or a driver's licence.",
     "Safety tickets such as WHMIS and Working at Heights are often required.",
-    "Requirements vary by province — check your provincial apprenticeship authority."])],
+    "Requirements vary by province — check your provincial apprenticeship authority."].concat(provNote()))],
   "School": () => [h('h3','Learning the trade'), list([
     "<b>Pre-apprenticeship programs</b> at colleges let you try a trade and build skills before you're hired.",
     "<b>Apprenticeship:</b> about 80–90% paid on-the-job training, plus several weeks of technical school each year.",
-    "<b>Finish:</b> typically 2–5 years, then write your certification exam.",
+    "<b>Finish:</b> " + TRADES[current.key].years + " for this trade, then write your certification exam.",
     "<b>Red Seal:</b> pass the exam to work in any province or territory.",
-    "Look for a college or union training centre near you that offers your trade."])],
+    "Look for a college or union training centre near you that offers " + TRADES[current.key].n + "."]), authBlock()],
   "Funding": () => [h('h3','Money to help you get started'), list([
     "Apprenticeship Incentive Grant and Apprenticeship Completion Grant (federal).",
     "Employment Insurance (EI) while you're in school.",
     "Canada Apprentice Loans (interest-free) and tool grants.",
     "Provincial bursaries and tax credits for tools and tuition.",
     "Extra programs for women, Indigenous peoples, newcomers and youth in the trades.",
-    "Ask your provincial apprenticeship authority which grants apply to you."])],
+    "Ask your provincial apprenticeship authority which grants apply to you."]), authBlock()],
   "Jobs": () => [h('h3','Finding an employer (sponsor)'), list([
     "An apprenticeship needs an employer who hires and trains you.",
     "<a href=\"https://www.jobbank.gc.ca\" target=\"_blank\" rel=\"noopener\">Job Bank</a> – search \"apprentice\" plus your trade.",
     "Local unions and training centres.",
     "Pre-apprenticeship programs that connect you with employers.",
     "Contact local contractors directly with a short resume."])],
-  "Unions": () => [h('h3','Union or non-union?'), list([
-    "<b>Union:</b> structured training, set wage scales, benefits and pensions, and hiring halls that place you on jobs.",
-    "<b>Non-union (open shop):</b> you apply directly to employers; pay and benefits vary by company.",
-    "Many trades have a local union and training centre — e.g. IBEW (electricians), UA (plumbers/pipefitters), Carpenters, Ironworkers, Operating Engineers.",
-    "Visit a union hall or training centre — many hold intake days or info sessions.",
-    "Either route leads to the same certification."])],
-  "Register": () => {
-    const g = document.createElement('div'); g.className = 'grid';
-    PROVINCES.forEach(([n,a,u]) => {
-      const c = document.createElement('div'); c.className = 'card'; c.appendChild(h('h4', n));
-      if (u) { const l = document.createElement('a'); l.href = u; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a; c.appendChild(l); }
-      else c.appendChild(h('p', a));
-      g.appendChild(c);
-    });
-    return [h('h3','Register as an apprentice'), h('p',"Once hired, you and your employer register with your province or territory's apprenticeship office."), g];
+  "Unions": () => {
+    const d = DETAIL[current.key];
+    const out = [h('h3','Union or non-union?'), list([
+      "<b>Union:</b> structured training, set wage scales, benefits and pensions, and hiring halls that place you on jobs.",
+      "<b>Non-union (open shop):</b> you apply directly to employers; pay and benefits vary by company.",
+      "Visit a union hall or training centre — many hold intake days or info sessions.",
+      "Either route leads to the same certification."])];
+    if (d.unions.length) {
+      out.push(h('h4','Unions for ' + TRADES[current.key].n));
+      const ul = document.createElement('ul');
+      d.unions.forEach(([n,u]) => { const li = document.createElement('li'); li.appendChild(link(n,u)); ul.appendChild(li); });
+      out.push(ul);
+    } else out.push(h('p','This trade is mostly non-union. Look for employers and training programs directly.'));
+    return out;
   },
+  "Register": () => [h('h3','Register as an apprentice'),
+    h('p',"Once hired, you and your employer register with your province or territory's apprenticeship office."), authBlock()],
   "FAQ": () => {
     const out = [h('h3','Frequently asked questions')];
     [["Do I get paid while training?","Yes. Apprentices earn wages, which increase as you progress."],
@@ -288,8 +347,16 @@ const TABS = {
 };
 
 function openRoadmap(key){
+  current.key = key;
   const t = TRADES[key];
   $('rm-title').textContent = t.e + ' Your roadmap: ' + t.n;
+  const sel = $('prov');
+  if (!sel.options.length) {
+    sel.add(new Option('Select your province…', ''));
+    Object.entries(PROVINCES).forEach(([k,p]) => sel.add(new Option(p.n, k)));
+    sel.onchange = () => { current.prov = sel.value; store.set('province', sel.value); selectTab(currentTab); };
+  }
+  sel.value = current.prov;
   const tabs = $('tabs'); tabs.innerHTML = '';
   Object.keys(TABS).forEach(name => {
     const b = document.createElement('button');
@@ -297,12 +364,13 @@ function openRoadmap(key){
     b.onclick = () => selectTab(name);
     tabs.appendChild(b);
   });
-  selectTab('Requirements');
+  selectTab('Your trade');
   $('roadmap').hidden = false; $('foot').hidden = false;
   $('roadmap').scrollIntoView({ behavior:'smooth' });
 }
 
 function selectTab(name){
+  currentTab = name;
   [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.textContent === name));
   const p = $('panels'); p.innerHTML = ''; p.className = 'panel';
   p.append(...TABS[name]());
