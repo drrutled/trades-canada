@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a Skilled Trade in Canada</title>
+<style>
+  :root { --red:#d52b1e; --dark:#1f2933; --bg:#f7f8fa; --accent:#0b6b3a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,Segoe UI,Arial,sans-serif; color:var(--dark); background:var(--bg); line-height:1.6; }
+  header.hero { background:linear-gradient(135deg,var(--red),#8f1a12); color:#fff; text-align:center; padding:72px 20px; }
+  .hero h1 { font-size:clamp(2rem,5vw,3.2rem); margin:0 0 12px; }
+  .hero p { max-width:620px; margin:0 auto 24px; font-size:1.15rem; }
+  .btn { display:inline-block; background:#fff; color:var(--red); padding:12px 28px; border-radius:8px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font-size:1rem; }
+  nav { position:sticky; top:0; background:#fff; box-shadow:0 1px 6px #0002; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; padding:10px; z-index:5; }
+  nav a { color:var(--dark); text-decoration:none; padding:6px 12px; border-radius:20px; font-size:.95rem; }
+  nav a:hover { background:#eee; }
+  section { max-width:900px; margin:0 auto; padding:56px 20px; }
+  h2 { font-size:1.8rem; margin-top:0; }
+  .step-num { display:inline-flex; width:36px; height:36px; border-radius:50%; background:var(--red); color:#fff; align-items:center; justify-content:center; font-weight:700; margin-right:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 4px #0002; }
+  .card h3 { margin:0 0 6px; }
+  .tag { font-size:.8rem; color:var(--accent); font-weight:700; }
+  details { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:10px; box-shadow:0 1px 4px #0002; }
+  summary { cursor:pointer; font-weight:600; }
+  #quiz { background:#fff; padding:20px; border-radius:10px; box-shadow:0 1px 4px #0002; }
+  #quiz button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border:2px solid #ddd; background:#fff; border-radius:8px; cursor:pointer; font-size:1rem; }
+  #quiz button:hover { border-color:var(--red); }
+  #result { font-weight:700; color:var(--accent); }
+  footer { text-align:center; padding:30px 20px; font-size:.9rem; color:#555; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Start Your Career in the Trades 🇨🇦</h1>
+  <p>New to the skilled trades? Follow five simple steps from curiosity to your first apprenticeship job.</p>
+  <a class="btn" href="#step1">Get Started</a>
+</header>
+
+<nav>
+  <a href="#step1">1 Explore</a><a href="#step2">2 Requirements</a><a href="#step3">3 Find an Employer</a>
+  <a href="#step4">4 Register</a><a href="#step5">5 Learn &amp; Earn</a><a href="#faq">FAQ</a>
+</nav>
+
+<section id="step1">
+  <h2><span class="step-num">1</span>Explore the trades</h2>
+  <p>Canada has 300+ skilled trades. Popular starting points:</p>
+  <div class="grid">
+    <div class="card"><h3>Electrician</h3><span class="tag">Red Seal</span><p>Install and maintain electrical systems.</p></div>
+    <div class="card"><h3>Plumber</h3><span class="tag">Red Seal</span><p>Install piping, fixtures and heating systems.</p></div>
+    <div class="card"><h3>Carpenter</h3><span class="tag">Red Seal</span><p>Build and repair structures.</p></div>
+    <div class="card"><h3>Welder</h3><span class="tag">Red Seal</span><p>Join metals in construction and manufacturing.</p></div>
+    <div class="card"><h3>Automotive Service Tech</h3><span class="tag">Red Seal</span><p>Diagnose and repair vehicles.</p></div>
+    <div class="card"><h3>HVAC Technician</h3><span class="tag">Red Seal</span><p>Heating, cooling and refrigeration.</p></div>
+  </div>
+  <h3>Not sure? Try this quick quiz</h3>
+  <div id="quiz"></div>
+</section>
+
+<section id="step2">
+  <h2><span class="step-num">2</span>Check the requirements</h2>
+  <ul>
+    <li>Usually a high school diploma or equivalent (some trades accept Grade 10–12).</li>
+    <li>Minimum age is typically 16 (varies by province).</li>
+    <li>Some trades need math, science, or a driver's licence.</li>
+    <li>Safety tickets such as WHMIS and Working at Heights are often required.</li>
+  </ul>
+  <p>Requirements vary by province, so check your provincial apprenticeship authority.</p>
+</section>
+
+<section id="step3">
+  <h2><span class="step-num">3</span>Find an employer (sponsor)</h2>
+  <p>An apprenticeship needs an employer who hires and trains you. Ways to find one:</p>
+  <ul>
+    <li>Job Bank (jobbank.gc.ca) – search "apprentice".</li>
+    <li>Local unions and training centres.</li>
+    <li>Pre-apprenticeship programs at colleges.</li>
+    <li>Contact local contractors directly with a short resume.</li>
+  </ul>
+</section>
+
+<section id="step4">
+  <h2><span class="step-num">4</span>Register as an apprentice</h2>
+  <p>Once hired, you and your employer register with your province or territory's apprenticeship office.</p>
+  <div class="grid">
+    <div class="card"><h3>Ontario</h3><p>Skilled Trades Ontario</p></div>
+    <div class="card"><h3>British Columbia</h3><p>SkilledTradesBC</p></div>
+    <div class="card"><h3>Alberta</h3><p>Apprenticeship and Industry Training</p></div>
+    <div class="card"><h3>Quebec</h3><p>Emploi-Québec / CCQ</p></div>
+    <div class="card"><h3>Other provinces</h3><p>Search "[province] apprenticeship"</p></div>
+  </div>
+</section>
+
+<section id="step5">
+  <h2><span class="step-num">5</span>Learn, earn, and get certified</h2>
+  <ul>
+    <li><b>On the job:</b> about 80–90% of training, paid.</li>
+    <li><b>In school:</b> several weeks per year of technical training.</li>
+    <li><b>Finish:</b> typically 2–5 years, then write your certification exam.</li>
+    <li><b>Red Seal:</b> pass the exam to work in any province or territory.</li>
+  </ul>
+  <p>Funding: ask about the Apprenticeship Incentive and Completion Grants, Employment Insurance during school, and tool grants.</p>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Do I get paid while training?</summary>Yes. Apprentices earn wages, which increase as you progress.</details>
+  <details><summary>Can newcomers to Canada work in the trades?</summary>Yes. Foreign credentials can be assessed by the provincial apprenticeship authority; you may need a work permit.</details>
+  <details><summary>Are trades open to women?</summary>Absolutely. Many programs and grants support women in the trades.</details>
+  <details><summary>How much do tradespeople earn?</summary>Many Red Seal journeypersons earn $60,000–$100,000+ depending on trade and region.</details>
+</section>
+
+<footer>General information only. Confirm details with your provincial apprenticeship authority.</footer>
+
+<script>
+const questions = [
+  { q: "What do you enjoy most?", a: [["Working with electricity & tech","Electrician / HVAC"],["Building things","Carpenter"],["Fixing machines","Automotive / Heavy Equipment Tech"],["Hands-on metal work","Welder"]] },
+  { q: "Where do you prefer to work?", a: [["Indoors","Electrician / Plumber"],["Outdoors","Carpenter / Heavy Equipment"],["A shop","Welder / Automotive"],["Mix of everything","HVAC"]] }
+];
+let i = 0, picks = [];
+const quiz = document.getElementById('quiz');
+function render() {
+  if (i >= questions.length) {
+    quiz.innerHTML = '<p>Trades to look into:</p><p id="result">' + picks.join(' • ') + '</p><button onclick="i=0;picks=[];render()">Retake</button>';
+    return;
+  }
+  const q = questions[i];
+  quiz.innerHTML = '<p><b>' + q.q + '</b></p>';
+  q.a.forEach(([label, trade]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => { picks.push(trade); i++; render(); };
+    quiz.appendChild(b);
+  });
+}
+render();
+</script>
+</body>
+</html>
