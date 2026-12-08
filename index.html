@@ -6,6 +6,7 @@
 <title>Find Your Trade – Skilled Trades in Canada</title>
 <meta property="og:title" content="Find your trade in 2 minutes">
 <meta property="og:description" content="Take the quiz, get matched with a skilled trade, then see your roadmap: school, funding, jobs and unions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🔧%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#d52b1e">
 <meta name="description" content="Take a 2-minute quiz to find the skilled trade that fits you, then get your roadmap: school, funding, jobs and unions.">
 <style>
@@ -59,6 +60,11 @@
   .check { list-style:none; padding:0; }
   .check li { background:#fff; border-radius:8px; padding:10px 14px; margin-bottom:8px; box-shadow:0 1px 4px #0002; }
   .check input { width:20px; height:20px; vertical-align:middle; margin-right:6px; }
+  .why { text-align:left; background:#f3f9f5; border-radius:12px; padding:10px 16px; margin:14px 0; font-size:.95rem; }
+  .why ul { margin:4px 0 0; padding-left:20px; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 6px; }
+  .toolbar button { background:#fff; border:2px solid #ddd; border-radius:20px; padding:6px 14px; cursor:pointer; font-weight:600; }
+  @media print { .lang, .toolbar, .tabs, .provpick, .share, .retake, .runners, .cta, #intro, #quiz-stage { display:none !important; } body { background:#fff; } #result { padding:0; } .match { box-shadow:none; } }
   .retake { background:none; border:0; color:#555; text-decoration:underline; cursor:pointer; margin:14px; }
 
   #roadmap { max-width:900px; margin:0 auto; padding:40px 20px 60px; }
@@ -81,6 +87,7 @@
 </head>
 <body>
 
+<noscript><p style="padding:20px;text-align:center">This site needs JavaScript. / Ce site nécessite JavaScript.</p></noscript>
 <button class="lang" id="lang" type="button"></button>
 
 <header class="stage" id="intro">
@@ -106,6 +113,7 @@
 <section id="roadmap" hidden>
   <h2 id="rm-title"></h2>
   <p data-i="rmSub"></p>
+  <div class="toolbar"><button type="button" id="to-results" data-i="toResults"></button><button type="button" id="print" data-i="print"></button></div>
   <label class="provpick"><span data-i="provLabel"></span> <select id="prov"></select></label>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panels"></div>
@@ -149,6 +157,9 @@ const UI = {
   provPick: p("Select your province…", "Choisis ta province…"),
   pickProv: p("👆 Pick your province above to see your apprenticeship authority.", "👆 Choisis ta province ci-dessus pour voir ton organisme d'apprentissage."),
   footer: p("General information only. Pay, training length and links are approximate and change often: confirm details with your provincial apprenticeship authority.", "Information générale seulement. Les salaires, durées de formation et liens sont approximatifs et changent souvent : confirme les détails auprès de ton organisme provincial d'apprentissage."),
+  why: p("Why this fits you","Pourquoi ce métier te convient"),
+  toResults: p("← Back to my results","← Retour à mes résultats"),
+  print: p("🖨️ Print / save my plan","🖨️ Imprimer / sauvegarder mon plan"),
   langBtn: p("Français", "English"),
   hours: p("Open in a new tab", "S'ouvre dans un nouvel onglet")
 };
@@ -339,7 +350,7 @@ function renderQ(){
     const e = document.createElement('span'); e.className = 'e'; e.textContent = emoji;
     const s = document.createElement('span'); s.textContent = tr(label);
     b.append(e, s);
-    b.onclick = () => { answers.push(pts); step++; step < QUESTIONS.length ? renderQ() : finish(); };
+    b.onclick = () => { answers.push({ pts, label }); step++; step < QUESTIONS.length ? renderQ() : finish(); };
     box.appendChild(b);
   });
 }
@@ -347,11 +358,13 @@ function renderQ(){
 function finish(){
   const scores = {};
   Object.keys(TRADES).forEach(k => scores[k] = 0);
-  answers.forEach(a => Object.entries(a).forEach(([k,v]) => scores[k] += v));
+  answers.forEach(a => Object.entries(a.pts).forEach(([k,v]) => scores[k] += v));
   const max = QUESTIONS.length * 3;
   const ranked = Object.entries(scores).sort((a,b) => b[1]-a[1]);
   const pct = s => Math.min(99, Math.round(55 + s / max * 55));
-  lastResult = { key:ranked[0][0], pct:pct(ranked[0][1]), runners:ranked.slice(1,4).map(([k,s]) => [k, pct(s)]) };
+  const top = ranked[0][0];
+  const why = answers.filter(a => (a.pts[top] || 0) >= 2).sort((a,b) => b.pts[top] - a.pts[top]).slice(0,3).map(a => a.label);
+  lastResult = { key:top, why, pct:pct(ranked[0][1]), runners:ranked.slice(1,4).map(([k,s]) => [k, pct(s)]) };
   history.replaceState(null, '', location.pathname + location.search + '#' + lastResult.key);
   view = 'result';
   renderResult(); show(['result']);
@@ -375,6 +388,11 @@ function renderResult(){
     const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = k;
     d.append(b, v); m.querySelector('.facts').appendChild(d);
   });
+  if (lastResult.why && lastResult.why.length) {
+    const w = document.createElement('div'); w.className = 'why';
+    w.append(h('b', t('why')), list(lastResult.why.map(tr)));
+    m.appendChild(w);
+  }
   const go = document.createElement('button'); go.className = 'btn cta'; go.textContent = t('roadmapBtn');
   go.onclick = () => openRoadmap(key);
   const sh = document.createElement('button'); sh.className = 'share'; sh.textContent = t('share');
@@ -552,6 +570,8 @@ function selectTab(id){
 }
 
 /* ================= Language toggle & boot ================= */
+$('to-results').onclick = () => { $('result').scrollIntoView({ behavior:'smooth' }); };
+$('print').onclick = () => window.print();
 $('lang').onclick = () => {
   lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang);
   applyStatic();
