@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find Your Trade – Skilled Trades in Canada</title>
+<meta property="og:title" content="Find your trade in 2 minutes">
+<meta property="og:description" content="Take the quiz, get matched with a skilled trade, then see your roadmap: school, funding, jobs and unions.">
+<meta name="theme-color" content="#d52b1e">
 <meta name="description" content="Take a 2-minute quiz to find the skilled trade that fits you, then get your roadmap: school, funding, jobs and unions.">
 <style>
   :root { --red:#d52b1e; --dark:#1f2933; --bg:#f7f8fa; --accent:#0b6b3a; --yellow:#ffc933; }
@@ -47,6 +50,11 @@
   .runner:hover { background:#fff7d6; }
   .runner span:last-child { margin-left:auto; color:var(--accent); font-weight:700; }
   .cta { background:var(--red); color:#fff; box-shadow:0 4px 0 #8f1a12; }
+  .share { background:#fff; color:var(--dark); border:2px solid #ddd; border-radius:40px; padding:10px 22px; font-weight:700; font-size:1rem; cursor:pointer; margin:12px 6px 0; }
+  .share:hover { border-color:var(--red); }
+  button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid #1a73e8; outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  @media (max-width:480px) { .match { padding:22px 14px; } .opt { padding:14px; } .tabs { flex-wrap:nowrap; overflow-x:auto; } .tabs button { white-space:nowrap; } }
   .retake { background:none; border:0; color:#555; text-decoration:underline; cursor:pointer; margin:14px; }
 
   #roadmap { max-width:900px; margin:0 auto; padding:40px 20px 60px; }
@@ -157,7 +165,7 @@ let step = 0, answers = [];
 
 function show(ids){ ['intro','quiz-stage','result','roadmap','foot'].forEach(i => $(i).hidden = !ids.includes(i)); }
 
-$('start').onclick = () => { step = 0; answers = []; show(['quiz-stage']); renderQ(); window.scrollTo(0,0); };
+$('start').onclick = () => { history.replaceState(null, '', location.pathname); step = 0; answers = []; show(['quiz-stage']); renderQ(); window.scrollTo(0,0); };
 $('back').onclick = () => { if (step === 0) { show(['intro']); return; } step--; answers.pop(); renderQ(); };
 
 function renderQ(){
@@ -185,18 +193,22 @@ function finish(){
   const ranked = Object.entries(scores).sort((a,b) => b[1]-a[1]);
   const pct = s => Math.min(99, Math.round(55 + s / max * 55));
   renderResult(ranked[0][0], pct(ranked[0][1]), ranked.slice(1,4).map(([k,s]) => [k, pct(s)]));
+  history.replaceState(null, '', '#' + ranked[0][0]);
   show(['result']);
   window.scrollTo(0,0);
+  $('result').querySelector('h2').focus();
 }
 
 function renderResult(key, pctVal, runners){
+  runners = runners || [];
   const t = TRADES[key];
   const r = $('result'); r.innerHTML = '';
   const m = document.createElement('div'); m.className = 'match';
   m.innerHTML = '<div>🎉 Your top match</div><div class="big"></div><h2></h2><div class="pct"></div><p class="blurb"></p><div class="chips"></div><div class="facts"></div>';
   m.querySelector('.big').textContent = t.e;
   m.querySelector('h2').textContent = t.n;
-  m.querySelector('.pct').textContent = pctVal + '% match';
+  m.querySelector('h2').tabIndex = -1;
+  if (pctVal) m.querySelector('.pct').textContent = pctVal + '% match';
   m.querySelector('.blurb').textContent = t.blurb;
   t.tags.forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; m.querySelector('.chips').appendChild(c); });
   [['Training', t.years],['Typical pay', t.pay],['Demand', t.dem]].forEach(([k,v]) => {
@@ -206,6 +218,16 @@ function renderResult(key, pctVal, runners){
   const go = document.createElement('button'); go.className = 'btn cta'; go.textContent = 'Show me how to become one →';
   go.onclick = () => openRoadmap(key);
   m.appendChild(go);
+  const sh = document.createElement('button'); sh.className = 'share'; sh.textContent = '🔗 Share my result';
+  sh.onclick = async () => {
+    const url = location.origin + location.pathname + '#' + key;
+    const text = 'I got ' + t.n + ' on the Find Your Trade quiz! What\'s yours?';
+    try {
+      if (navigator.share) await navigator.share({ title:'Find Your Trade', text, url });
+      else { await navigator.clipboard.writeText(url); sh.textContent = '✅ Link copied!'; }
+    } catch (e) {}
+  };
+  m.appendChild(sh);
   r.appendChild(m);
 
   const run = document.createElement('div'); run.className = 'runners';
@@ -375,6 +397,10 @@ function selectTab(name){
   const p = $('panels'); p.innerHTML = ''; p.className = 'panel';
   p.append(...TABS[name]());
 }
+
+// Open a shared result link like /#electrician
+const shared = location.hash.slice(1);
+if (TRADES[shared]) { renderResult(shared, null, []); show(['result']); }
 </script>
 </body>
 </html>
