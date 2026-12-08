@@ -77,6 +77,9 @@
   .cmp { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 4px #0002; margin-top:18px; }
   .cmp th, .cmp td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; vertical-align:top; font-size:.95rem; }
   .cmp th { background:#f3f9f5; }
+  .allm { max-width:640px; margin:12px auto 0; text-align:left; }
+  .mrow { position:relative; display:flex; justify-content:space-between; padding:6px 0; font-size:.95rem; }
+  .mrow i { position:absolute; left:0; bottom:0; height:4px; background:var(--accent); border-radius:2px; }
   .retake { background:none; border:0; color:#555; text-decoration:underline; cursor:pointer; margin:14px; }
 
   #roadmap { max-width:900px; margin:0 auto; padding:40px 20px 60px; }
@@ -160,7 +163,7 @@ const p = (en, fr) => ({ en, fr });
 
 const UI = {
   introTitle: p("Which trade is made for you?", "Quel métier est fait pour toi?"),
-  introText: p("Answer 7 quick questions and we'll match you with the skilled trades that fit your personality. No sign-up. About 2 minutes.", "Réponds à 7 questions rapides et on te propose les métiers spécialisés qui te ressemblent. Sans inscription. Environ 2 minutes."),
+  introText: p("Answer {n} quick questions and we'll match you with the skilled trades that fit your personality. No sign-up. About 2 minutes.", "Réponds à {n} questions rapides et on te propose les métiers spécialisés qui te ressemblent. Sans inscription. Environ 2 minutes."),
   introBtn: p("Let's find out →", "Allons-y →"),
   introTiny: p("Canada's trades pay while you learn 💰", "Dans les métiers, on est payé pendant qu'on apprend 💰"),
   back: p("← Back", "← Retour"),
@@ -193,10 +196,12 @@ const UI = {
   backTrades: p("← Back to all trades","← Retour aux métiers"),
   cmpDay: p("A typical day","Une journée typique"),
   cmpTags: p("Good fit if you are","Pour toi si tu es"),
+  allMatches: p("See all matches","Voir tous les résultats"),
+  notFeeling: p("Not feeling it? Browse all trades","Ça ne te dit rien? Parcourir tous les métiers"),
   langBtn: p("Français", "English"),
   hours: p("Open in a new tab", "S'ouvre dans un nouvel onglet")
 };
-const t = (k, vars) => { let s = tr(UI[k]); for (const v in (vars||{})) s = s.replace('{'+v+'}', vars[v]); return s; };
+const t = (k, vars) => { let s = tr(UI[k]); for (const v in (vars||{})) s = s.replace('{'+v+'}', vars[v]); return s.replace('{n}', QUESTIONS.length); };
 
 /* ================= Trades ================= */
 const TRADES = {
@@ -318,7 +323,22 @@ const QUESTIONS = [
     ["💵",p("Top pay as fast as possible","Un excellent salaire le plus vite possible"),{ironworker:2,heavy:2,electrician:2,millwright:2}],
     ["🔒",p("Job security — something that's always needed","La sécurité d'emploi — un métier toujours en demande"),{plumber:3,electrician:2,hvac:2}],
     ["🧳",p("Freedom to travel and work anywhere","La liberté de voyager et de travailler partout"),{welder:2,heavy:2,cook:3,ironworker:1}],
-    ["🚀",p("Start my own business someday","Lancer mon entreprise un jour"),{carpenter:2,plumber:2,hvac:2,auto:2,electrician:1}]]}
+    ["🚀",p("Start my own business someday","Lancer mon entreprise un jour"),{carpenter:2,plumber:2,hvac:2,auto:2,electrician:1}]]},
+  { q:p("Which school subject did you like most?","Quelle matière scolaire préférais-tu?"), a:[
+    ["📐",p("Math or science","Maths ou sciences"),{electrician:2,hvac:2,millwright:2,auto:1}],
+    ["🪵",p("Shop or tech class","Atelier ou techno"),{carpenter:2,welder:2,auto:2,plumber:1}],
+    ["🏃",p("Gym or outdoor ed","Éducation physique ou plein air"),{ironworker:2,heavy:2,carpenter:1}],
+    ["🍳",p("Home ec, art or design","Cuisine, arts ou design"),{cook:3,carpenter:1,welder:1}]]},
+  { q:p("What kind of workday sounds best?","Quel genre de journée de travail te plaît?"), a:[
+    ["🔁",p("Steady routine I can master","Une routine stable que je peux maîtriser"),{welder:2,millwright:2,heavy:2,auto:1}],
+    ["🎲",p("Something different every day","Quelque chose de différent chaque jour"),{hvac:2,plumber:2,electrician:2}],
+    ["⏱️",p("Fast and busy, racing the clock","Rapide et occupé, contre la montre"),{cook:3,ironworker:1,carpenter:1}],
+    ["🧘",p("Calm and focused","Calme et concentré"),{welder:2,electrician:2,millwright:1,auto:1}]]},
+  { q:p("How do you feel about travelling for work?","Que penses-tu de voyager pour le travail?"), a:[
+    ["✈️",p("Love it — weeks away at a camp or site","J'adore — des semaines dans un camp ou sur un chantier éloigné"),{heavy:3,ironworker:2,welder:2,millwright:2}],
+    ["🚗",p("Some travel is fine","Un peu de déplacements, ça va"),{electrician:2,carpenter:1,millwright:1,hvac:1}],
+    ["🏡",p("I want to be home every night","Je veux rentrer chaque soir"),{auto:2,plumber:2,hvac:2,cook:2}],
+    ["🤷",p("Depends on the pay","Ça dépend du salaire"),{ironworker:1,heavy:1,electrician:1,welder:1}]]}
 ];
 
 /* ================= Provinces ================= */
@@ -397,7 +417,7 @@ function finish(){
   const pct = s => Math.min(99, Math.round(55 + s / max * 55));
   const top = ranked[0][0];
   const why = answers.filter(a => (a.pts[top] || 0) >= 2).sort((a,b) => b.pts[top] - a.pts[top]).slice(0,3).map(a => a.label);
-  lastResult = { key:top, why, pct:pct(ranked[0][1]), runners:ranked.slice(1,4).map(([k,s]) => [k, pct(s)]) };
+  lastResult = { key:top, why, pct:pct(ranked[0][1]), all:ranked.map(([k,s]) => [k, pct(s)]), runners:ranked.slice(1,4).map(([k,s]) => [k, pct(s)]) };
   history.replaceState(null, '', location.pathname + location.search + '#' + lastResult.key);
   view = 'result';
   renderResult(); show(['result']);
@@ -449,6 +469,20 @@ function renderResult(){
       run.appendChild(b);
     });
     r.appendChild(run);
+  }
+  if (lastResult.all) {
+    const d = document.createElement('details'); d.className = 'allm';
+    d.appendChild(h('summary', t('allMatches')));
+    lastResult.all.forEach(([k,pc]) => {
+      const row = document.createElement('div'); row.className = 'mrow';
+      const bar = document.createElement('i'); bar.style.width = pc + '%';
+      row.append(h('span', TRADES[k].e + ' ' + tr(TRADES[k].n)), h('span', pc + '%'), bar);
+      d.appendChild(row);
+    });
+    const bb = h('button', t('notFeeling')); bb.className = 'retake';
+    bb.onclick = () => $('browse-btn').click();
+    d.appendChild(bb);
+    r.appendChild(d);
   }
   const rt = document.createElement('button'); rt.className = 'retake'; rt.textContent = t('retake');
   rt.onclick = () => $('start').click();
