@@ -294,7 +294,7 @@ const TRADES = {
     tickets:[p("WHMIS","SIMDUT"),p("Working at Heights","Travail en hauteur"),p("Fall protection","Protection contre les chutes")],
     unions:[["IBEW Canada","https://www.ibew.ca"]] },
   plumber: { e:"🚰", n:p("Plumber","Plombier / plombière"), q:p("plumber apprentice","apprenti plombier"),
-    blurb:p("You'll install and fix the water, gas and drainage systems every building depends on.","Tu installeras et répararas l'eau, le gaz et le drainage dont dépend chaque bâtiment."),
+    blurb:p("You'll install and fix the water, gas and drainage systems every building depends on.","Tu installeras et répareras l'eau, le gaz et le drainage dont dépend chaque bâtiment."),
     years:p("5 yrs","5 ans"), pay:"$30–$50+/h", dem:p("Very high","Très élevée"),
     tags:[p("Practical","Pratique"),p("Problem solver","Débrouillard"),p("Always in demand","Toujours en demande")],
     day:p("Installing pipes and fixtures, fixing leaks and blockages, and working with gas and heating systems.","Installer tuyaux et appareils, réparer fuites et blocages, travailler sur le gaz et le chauffage."),
@@ -318,7 +318,7 @@ const TRADES = {
     tickets:[p("WHMIS","SIMDUT"),p("Hot work","Travail à chaud"),p("Fall protection","Protection contre les chutes")],
     unions:[["Ironworkers","https://www.ironworkers.org"],["UA","https://www.ua.org"]] },
   auto: { e:"🚗", n:p("Automotive Service Technician","Technicien / technicienne en mécanique automobile"), q:p("automotive service technician apprentice","apprenti mécanicien automobile"),
-    blurb:p("You'll diagnose and fix modern vehicles — part mechanic, part computer detective.","Tu diagnostiqueras et répararas les véhicules modernes — mécanicien et détective informatique à la fois."),
+    blurb:p("You'll diagnose and fix modern vehicles — part mechanic, part computer detective.","Tu diagnostiqueras et répareras les véhicules modernes — mécanicien et détective informatique à la fois."),
     years:p("4 yrs","4 ans"), pay:"$25–$45/h", dem:p("High","Élevée"),
     tags:[p("Tech-minded","Branché techno"),p("Problem solver","Débrouillard"),p("Shop-based","En atelier")],
     day:p("Diagnosing with scan tools, repairing brakes, engines and electrical systems, and servicing vehicles.","Diagnostiquer avec des outils numériques, réparer freins, moteurs et systèmes électriques, entretenir des véhicules."),
@@ -341,7 +341,7 @@ const TRADES = {
     learn:[p("Machine operation","Conduite de machines"),p("Grade and site layout","Nivellement et implantation"),p("Maintenance and safety","Entretien et sécurité")],
     tickets:[p("WHMIS","SIMDUT"),p("Ground disturbance","Perturbation du sol"),p("Driver's licence (often)","Permis de conduire (souvent)")],
     unions:[["International Union of Operating Engineers","https://www.iuoe.org"]] },
-  ironworker: { e:"🏗️", n:p("Ironworker","Monteur / monteuse de charpentes d'acier"), q:p("ironworker apprentice","apprenti ferblantier monteur d'acier"),
+  ironworker: { e:"🏗️", n:p("Ironworker","Monteur / monteuse de charpentes d'acier"), q:p("ironworker apprentice","apprenti monteur de charpentes d'acier"),
     blurb:p("You'll raise the steel frames of skyscrapers and bridges — for people who love heights.","Tu érigeras l'ossature d'acier des gratte-ciel et des ponts — pour ceux qui aiment les hauteurs."),
     years:p("3 yrs","3 ans"), pay:"$32–$55/h", dem:p("High","Élevée"),
     tags:[p("Adventurous","Aventurier"),p("Strong","Fort"),p("Teamwork","Esprit d'équipe")],
@@ -364,61 +364,101 @@ const TRADES = {
     day:p("Prepping ingredients, cooking to order, managing kitchen station timing and food safety.","Préparer les ingrédients, cuisiner à la commande, gérer le rythme du poste et la salubrité."),
     learn:[p("Knife skills and cooking methods","Techniques de coupe et de cuisson"),p("Menu and kitchen management","Menus et gestion de cuisine"),p("Food safety","Salubrité des aliments")],
     tickets:[p("Food Handler certificate","Certificat de manipulateur d'aliments"),p("WHMIS","SIMDUT")],
+    unions:[] },
+  pipefitter: { e:"🔧", n:p("Steamfitter / Pipefitter","Tuyauteur / tuyauteuse"), q:p("steamfitter pipefitter apprentice","apprenti tuyauteur"),
+    blurb:p("You'll build the high-pressure piping that runs refineries, hospitals, mills and power plants.","Tu monteras la tuyauterie haute pression des raffineries, hôpitaux, usines et centrales."),
+    years:p("4–5 yrs","4 à 5 ans"), pay:"$35–$55/h", dem:p("High","Élevée"),
+    tags:[p("Industrial","Industriel"),p("Precise","Précis"),p("Big projects","Grands projets")],
+    day:p("Reading isometric drawings, cutting, threading and fitting pipe, and installing valves, steam and process systems.","Lire des dessins isométriques, couper, fileter et ajuster des tuyaux, installer robinets, vapeur et systèmes de procédé."),
+    learn:[p("Pipe layout and isometric drawings","Implantation de tuyauterie et dessins isométriques"),p("Steam, process and high-pressure systems","Vapeur, procédés et systèmes haute pression"),p("Rigging and welding basics","Notions de gréage et de soudage")],
+    tickets:[p("WHMIS","SIMDUT"),p("Confined space","Espace clos"),p("H2S Alive (oil and gas sites)","H2S Alive (sites pétroliers et gaziers)")],
+    unions:[["UA – Plumbers, Pipefitters and Service Techs","https://www.ua.org"]] },
+  sheetmetal: { e:"🔨", n:p("Sheet Metal Worker","Tôlier / tôlière"), q:p("sheet metal worker apprentice","apprenti tôlier"),
+    blurb:p("You'll design, cut and install the ductwork, roofing and metal parts that every building needs.","Tu concevras, couperas et installeras les conduits, toitures et pièces de métal dont chaque bâtiment a besoin."),
+    years:p("4–5 yrs","4 à 5 ans"), pay:"$30–$48/h", dem:p("High","Élevée"),
+    tags:[p("Hands-on","Manuel"),p("Creative","Créatif"),p("Shop + site","Atelier et chantier")],
+    day:p("Laying out patterns, cutting and forming sheet metal in the shop, then installing ductwork and flashing on site.","Tracer des patrons, couper et former la tôle en atelier, puis installer conduits et solins sur le chantier."),
+    learn:[p("Pattern layout and drafting","Traçage de patrons et dessin"),p("Fabrication and forming","Fabrication et formage"),p("Ventilation and air systems","Ventilation et systèmes d'air")],
+    tickets:[p("WHMIS","SIMDUT"),p("Working at Heights","Travail en hauteur"),p("Fall protection","Protection contre les chutes")],
+    unions:[["SMART Union","https://www.smart-union.org"]] },
+  hdet: { e:"🚛", n:p("Heavy Duty Equipment Technician","Technicien / technicienne d'équipement lourd"), q:p("heavy duty equipment technician apprentice","apprenti mécanicien d'engins de chantier"),
+    blurb:p("You'll keep giant mining trucks, dozers and farm machines running — the mechanic for the biggest machines.","Tu garderas en marche camions miniers, bouteurs et machines agricoles — le mécanicien des plus grosses machines."),
+    years:p("4 yrs","4 ans"), pay:"$35–$55/h", dem:p("Very high","Très élevée"),
+    tags:[p("Mechanical","Mécanique"),p("Big machines","Grosses machines"),p("Problem solver","Débrouillard")],
+    day:p("Diagnosing engines and hydraulics, rebuilding drivetrains, and doing field repairs on heavy equipment.","Diagnostiquer moteurs et hydraulique, reconstruire des transmissions et réparer l'équipement lourd sur le terrain."),
+    learn:[p("Diesel engines","Moteurs diesel"),p("Hydraulics and electrical diagnostics","Hydraulique et diagnostic électrique"),p("Powertrains, brakes and steering","Groupes motopropulseurs, freins et direction")],
+    tickets:[p("WHMIS","SIMDUT"),p("Lockout/tagout","Cadenassage"),p("Driver's licence (often)","Permis de conduire (souvent)")],
+    unions:[["International Union of Operating Engineers","https://www.iuoe.org"],["Unifor","https://www.unifor.org"]] },
+  powerline: { e:"🗼", n:p("Powerline Technician","Monteur / monteuse de lignes"), q:p("powerline technician apprentice","apprenti monteur de lignes"),
+    blurb:p("You'll build and repair the power lines that bring electricity to every town — often up a pole or in a bucket truck.","Tu construiras et répareras les lignes qui alimentent chaque ville — souvent en haut d'un poteau ou dans une nacelle."),
+    years:p("3–4 yrs","3 à 4 ans"), pay:"$40–$60/h", dem:p("Very high","Très élevée"),
+    tags:[p("Adventurous","Aventurier"),p("Outdoors","Plein air"),p("Teamwork","Esprit d'équipe")],
+    day:p("Climbing poles, running bucket trucks, stringing and splicing lines, and restoring power after storms.","Grimper aux poteaux, opérer des camions-nacelles, tirer et raccorder des lignes, rétablir le courant après les tempêtes."),
+    learn:[p("Overhead and underground lines","Lignes aériennes et souterraines"),p("Electrical theory and safety","Théorie électrique et sécurité"),p("Climbing, rigging and bucket trucks","Escalade, gréage et camions-nacelles")],
+    tickets:[p("WHMIS","SIMDUT"),p("Fall protection","Protection contre les chutes"),p("Class 3 / DZ driver's licence (often)","Permis de conduire classe 3 / DZ (souvent)")],
+    unions:[["IBEW Canada","https://www.ibew.ca"]] },
+  hairstylist: { e:"✂️", n:p("Hairstylist","Coiffeur / coiffeuse"), q:p("hairstylist apprentice","apprenti coiffeur"),
+    blurb:p("You'll cut, colour and style hair — a creative, people-first trade where you can run your own chair or salon.","Tu couperas, coloreras et coifferas — un métier créatif et humain où tu peux avoir ta propre chaise ou ton salon."),
+    years:p("1–2 yrs","1 à 2 ans"), pay:p("$16–$30/h + tips","16 $ à 30 $/h + pourboires"), dem:p("Moderate","Modérée"),
+    tags:[p("Creative","Créatif"),p("People person","Sociable"),p("Business-minded","Entrepreneur")],
+    day:p("Consulting with clients, cutting, colouring and styling, keeping your station sanitized and building a regular clientele.","Conseiller les clients, couper, colorer et coiffer, garder ton poste propre et bâtir ta clientèle."),
+    learn:[p("Cutting and styling","Coupe et coiffure"),p("Colour and chemical services","Coloration et services chimiques"),p("Client service and salon business","Service à la clientèle et gestion de salon")],
+    tickets:[p("WHMIS","SIMDUT"),p("Infection prevention and control","Prévention et contrôle des infections")],
     unions:[] }
 };
 
 /* ================= Quiz ================= */
 const QUESTIONS = [
   { q:p("It's Saturday. What sounds like the best time?","C'est samedi. Qu'est-ce qui te tente le plus?"), a:[
-    ["🔌",p("Taking something apart to see how it works","Démonter un objet pour voir comment il fonctionne"),{electrician:2,auto:2,millwright:2,hvac:1}],
-    ["🏠",p("Building or fixing something for the house","Construire ou réparer quelque chose à la maison"),{carpenter:2,plumber:2,electrician:1}],
-    ["🏞️",p("Anything outside — the bigger the better","Tout ce qui se passe dehors — plus c'est gros, mieux c'est"),{heavy:2,ironworker:2,carpenter:1,welder:1}],
-    ["🍕",p("Cooking for friends","Cuisiner pour des amis"),{cook:3,hvac:1}]]},
+    ["🔌",p("Taking something apart to see how it works","Démonter un objet pour voir comment il fonctionne"),{electrician:2,auto:2,millwright:2,hvac:1,hdet:2}],
+    ["🏠",p("Building or fixing something for the house","Construire ou réparer quelque chose à la maison"),{carpenter:2,plumber:2,electrician:1,sheetmetal:1,pipefitter:1}],
+    ["🏞️",p("Anything outside — the bigger the better","Tout ce qui se passe dehors — plus c'est gros, mieux c'est"),{heavy:2,ironworker:2,carpenter:1,welder:1,powerline:2}],
+    ["🍕",p("Cooking for friends","Cuisiner pour des amis"),{cook:3,hvac:1,hairstylist:1}]]},
   { q:p("Where do you want to work?","Où veux-tu travailler?"), a:[
-    ["🏙️",p("Up high on a big construction site","En hauteur sur un grand chantier"),{ironworker:3,electrician:1,carpenter:1}],
-    ["🛠️",p("In a shop where I have my own bay or bench","En atelier, avec mon propre poste"),{welder:2,auto:3,millwright:1}],
-    ["🚐",p("Different place every day — homes, shops, buildings","Un endroit différent chaque jour — maisons, commerces, édifices"),{plumber:2,hvac:3,electrician:2}],
-    ["⛏️",p("Out in the field — mines, roads, remote sites","Sur le terrain — mines, routes, sites éloignés"),{heavy:3,millwright:1,welder:1}]]},
+    ["🏙️",p("Up high on a big construction site","En hauteur sur un grand chantier"),{ironworker:3,electrician:1,carpenter:1,powerline:2,sheetmetal:1}],
+    ["🛠️",p("In a shop where I have my own bay or bench","En atelier, avec mon propre poste"),{welder:2,auto:3,millwright:1,hdet:2,sheetmetal:2,hairstylist:2}],
+    ["🚐",p("Different place every day — homes, shops, buildings","Un endroit différent chaque jour — maisons, commerces, édifices"),{plumber:2,hvac:3,electrician:2,powerline:1}],
+    ["⛏️",p("Out in the field — mines, roads, remote sites","Sur le terrain — mines, routes, sites éloignés"),{heavy:3,millwright:1,welder:1,hdet:2,pipefitter:2,powerline:2}]]},
   { q:p("Pick your superpower:","Choisis ton super-pouvoir :"), a:[
-    ["🧠",p("Figuring out why something isn't working","Trouver pourquoi quelque chose ne marche pas"),{electrician:2,auto:2,hvac:2,millwright:2}],
-    ["🎯",p("Super steady hands and focus","Des mains très sûres et une grande concentration"),{welder:3,electrician:1,cook:1}],
-    ["💪",p("Strength and stamina","Force et endurance"),{ironworker:3,carpenter:1,heavy:1,plumber:1}],
-    ["🎨",p("Making things look great","Rendre les choses belles"),{carpenter:3,cook:2,welder:1}]]},
+    ["🧠",p("Figuring out why something isn't working","Trouver pourquoi quelque chose ne marche pas"),{electrician:2,auto:2,hvac:2,millwright:2,hdet:2,powerline:1}],
+    ["🎯",p("Super steady hands and focus","Des mains très sûres et une grande concentration"),{welder:3,electrician:1,cook:1,hairstylist:2,pipefitter:1}],
+    ["💪",p("Strength and stamina","Force et endurance"),{ironworker:3,carpenter:1,heavy:1,plumber:1,powerline:2,pipefitter:1}],
+    ["🎨",p("Making things look great","Rendre les choses belles"),{carpenter:3,cook:2,welder:1,hairstylist:3,sheetmetal:2}]]},
   { q:p("How do you like to work?","Comment aimes-tu travailler?"), a:[
-    ["🤝",p("In a tight crew","Dans une équipe soudée"),{ironworker:2,carpenter:2,cook:2,plumber:1}],
-    ["🧍",p("Mostly on my own","Surtout seul"),{heavy:2,welder:2,auto:1,millwright:1}],
-    ["💬",p("Talking to customers and solving their problem","Parler aux clients et régler leur problème"),{hvac:3,plumber:2,electrician:2,auto:1}],
-    ["🔀",p("A bit of everything","Un peu de tout"),{hvac:1,electrician:1,carpenter:1,millwright:1}]]},
+    ["🤝",p("In a tight crew","Dans une équipe soudée"),{ironworker:2,carpenter:2,cook:2,plumber:1,powerline:2,pipefitter:2,sheetmetal:1}],
+    ["🧍",p("Mostly on my own","Surtout seul"),{heavy:2,welder:2,auto:1,millwright:1,hdet:1}],
+    ["💬",p("Talking to customers and solving their problem","Parler aux clients et régler leur problème"),{hvac:3,plumber:2,electrician:2,auto:1,hairstylist:3}],
+    ["🔀",p("A bit of everything","Un peu de tout"),{hvac:1,electrician:1,carpenter:1,millwright:1,sheetmetal:1,pipefitter:1}]]},
   { q:p("How do you feel about tech and computers?","Que penses-tu de la technologie et des ordinateurs?"), a:[
-    ["🤓",p("Love them — give me sensors and diagnostics","J'adore — donne-moi des capteurs et du diagnostic"),{auto:3,electrician:2,millwright:2,hvac:2}],
-    ["🙂",p("Fine, but I'd rather use my hands","Correct, mais je préfère travailler de mes mains"),{carpenter:2,welder:2,plumber:2,cook:1}],
-    ["🎮",p("I'd love to operate big machines with controls","J'aimerais conduire de grosses machines"),{heavy:3,millwright:1,ironworker:1}],
-    ["😅",p("Not really my thing","Pas vraiment mon truc"),{carpenter:1,ironworker:2,cook:2,plumber:1}]]},
+    ["🤓",p("Love them — give me sensors and diagnostics","J'adore — donne-moi des capteurs et du diagnostic"),{auto:3,electrician:2,millwright:2,hvac:2,hdet:2,powerline:1}],
+    ["🙂",p("Fine, but I'd rather use my hands","Correct, mais je préfère travailler de mes mains"),{carpenter:2,welder:2,plumber:2,cook:1,sheetmetal:2,pipefitter:1,hairstylist:2}],
+    ["🎮",p("I'd love to operate big machines with controls","J'aimerais conduire de grosses machines"),{heavy:3,millwright:1,ironworker:1,hdet:2}],
+    ["😅",p("Not really my thing","Pas vraiment mon truc"),{carpenter:1,ironworker:2,cook:2,plumber:1,hairstylist:1,sheetmetal:1}]]},
   { q:p("How about heights, heat and tight spaces?","Et les hauteurs, la chaleur et les espaces restreints?"), a:[
-    ["🪂",p("Heights? Bring it.","Les hauteurs? Aucun problème."),{ironworker:3,electrician:1,carpenter:1}],
-    ["🔥",p("I can handle heat and sparks","Je supporte la chaleur et les étincelles"),{welder:3,cook:2,millwright:1}],
-    ["🕳️",p("Crawlspaces and attics don't scare me","Les vides sanitaires et les entretoits ne me font pas peur"),{plumber:2,hvac:2,electrician:2}],
-    ["🚫",p("Keep me comfortable on solid ground","Je préfère rester bien installé sur le plancher des vaches"),{auto:2,heavy:2,millwright:2}]]},
+    ["🪂",p("Heights? Bring it.","Les hauteurs? Aucun problème."),{ironworker:3,electrician:1,carpenter:1,powerline:3,sheetmetal:1}],
+    ["🔥",p("I can handle heat and sparks","Je supporte la chaleur et les étincelles"),{welder:3,cook:2,millwright:1,pipefitter:2,sheetmetal:1}],
+    ["🕳️",p("Crawlspaces and attics don't scare me","Les vides sanitaires et les entretoits ne me font pas peur"),{plumber:2,hvac:2,electrician:2,sheetmetal:2,pipefitter:1}],
+    ["🚫",p("Keep me comfortable on solid ground","Je préfère rester bien installé sur le plancher des vaches"),{auto:2,heavy:2,millwright:2,hdet:2,hairstylist:3}]]},
   { q:p("What matters most in a career?","Qu'est-ce qui compte le plus dans une carrière?"), a:[
-    ["💵",p("Top pay as fast as possible","Un excellent salaire le plus vite possible"),{ironworker:2,heavy:2,electrician:2,millwright:2}],
-    ["🔒",p("Job security — something that's always needed","La sécurité d'emploi — un métier toujours en demande"),{plumber:3,electrician:2,hvac:2}],
-    ["🧳",p("Freedom to travel and work anywhere","La liberté de voyager et de travailler partout"),{welder:2,heavy:2,cook:3,ironworker:1}],
-    ["🚀",p("Start my own business someday","Lancer mon entreprise un jour"),{carpenter:2,plumber:2,hvac:2,auto:2,electrician:1}]]},
+    ["💵",p("Top pay as fast as possible","Un excellent salaire le plus vite possible"),{ironworker:2,heavy:2,electrician:2,millwright:2,powerline:2,pipefitter:2,hdet:1}],
+    ["🔒",p("Job security — something that's always needed","La sécurité d'emploi — un métier toujours en demande"),{plumber:3,electrician:2,hvac:2,hdet:2,powerline:1,hairstylist:1}],
+    ["🧳",p("Freedom to travel and work anywhere","La liberté de voyager et de travailler partout"),{welder:2,heavy:2,cook:3,ironworker:1,pipefitter:2,hairstylist:1}],
+    ["🚀",p("Start my own business someday","Lancer mon entreprise un jour"),{carpenter:2,plumber:2,hvac:2,auto:2,electrician:1,hairstylist:3,sheetmetal:1}]]},
   { q:p("Which school subject did you like most?","Quelle matière scolaire préférais-tu?"), a:[
-    ["📐",p("Math or science","Maths ou sciences"),{electrician:2,hvac:2,millwright:2,auto:1}],
-    ["🪵",p("Shop or tech class","Atelier ou techno"),{carpenter:2,welder:2,auto:2,plumber:1}],
-    ["🏃",p("Gym or outdoor ed","Éducation physique ou plein air"),{ironworker:2,heavy:2,carpenter:1}],
-    ["🍳",p("Home ec, art or design","Cuisine, arts ou design"),{cook:3,carpenter:1,welder:1}]]},
+    ["📐",p("Math or science","Maths ou sciences"),{electrician:2,hvac:2,millwright:2,auto:1,powerline:1,pipefitter:1,sheetmetal:1}],
+    ["🪵",p("Shop or tech class","Atelier ou techno"),{carpenter:2,welder:2,auto:2,plumber:1,sheetmetal:2,hdet:2,pipefitter:1}],
+    ["🏃",p("Gym or outdoor ed","Éducation physique ou plein air"),{ironworker:2,heavy:2,carpenter:1,powerline:2}],
+    ["🍳",p("Home ec, art or design","Cuisine, arts ou design"),{cook:3,carpenter:1,welder:1,hairstylist:3}]]},
   { q:p("What kind of workday sounds best?","Quel genre de journée de travail te plaît?"), a:[
-    ["🔁",p("Steady routine I can master","Une routine stable que je peux maîtriser"),{welder:2,millwright:2,heavy:2,auto:1}],
-    ["🎲",p("Something different every day","Quelque chose de différent chaque jour"),{hvac:2,plumber:2,electrician:2}],
-    ["⏱️",p("Fast and busy, racing the clock","Rapide et occupé, contre la montre"),{cook:3,ironworker:1,carpenter:1}],
-    ["🧘",p("Calm and focused","Calme et concentré"),{welder:2,electrician:2,millwright:1,auto:1}]]},
+    ["🔁",p("Steady routine I can master","Une routine stable que je peux maîtriser"),{welder:2,millwright:2,heavy:2,auto:1,hdet:1,sheetmetal:1}],
+    ["🎲",p("Something different every day","Quelque chose de différent chaque jour"),{hvac:2,plumber:2,electrician:2,powerline:1,pipefitter:1,hairstylist:1}],
+    ["⏱️",p("Fast and busy, racing the clock","Rapide et occupé, contre la montre"),{cook:3,ironworker:1,carpenter:1,hairstylist:2}],
+    ["🧘",p("Calm and focused","Calme et concentré"),{welder:2,electrician:2,millwright:1,auto:1,pipefitter:1,hdet:1}]]},
   { q:p("How do you feel about travelling for work?","Que penses-tu de voyager pour le travail?"), a:[
-    ["✈️",p("Love it — weeks away at a camp or site","J'adore — des semaines dans un camp ou sur un chantier éloigné"),{heavy:3,ironworker:2,welder:2,millwright:2}],
-    ["🚗",p("Some travel is fine","Un peu de déplacements, ça va"),{electrician:2,carpenter:1,millwright:1,hvac:1}],
-    ["🏡",p("I want to be home every night","Je veux rentrer chaque soir"),{auto:2,plumber:2,hvac:2,cook:2}],
-    ["🤷",p("Depends on the pay","Ça dépend du salaire"),{ironworker:1,heavy:1,electrician:1,welder:1}]]}
+    ["✈️",p("Love it — weeks away at a camp or site","J'adore — des semaines dans un camp ou sur un chantier éloigné"),{heavy:3,ironworker:2,welder:2,millwright:2,pipefitter:3,hdet:2,powerline:2}],
+    ["🚗",p("Some travel is fine","Un peu de déplacements, ça va"),{electrician:2,carpenter:1,millwright:1,hvac:1,sheetmetal:2,powerline:1}],
+    ["🏡",p("I want to be home every night","Je veux rentrer chaque soir"),{auto:2,plumber:2,hvac:2,cook:2,hairstylist:3,sheetmetal:1}],
+    ["🤷",p("Depends on the pay","Ça dépend du salaire"),{ironworker:1,heavy:1,electrician:1,welder:1,pipefitter:1,powerline:1,hdet:1}]]}
 ];
 
 /* ================= Provinces ================= */
@@ -538,7 +578,7 @@ function renderResult(){
   if (pct) m.querySelector('.pct').textContent = t('match', { n:pct });
   m.querySelector('.blurb').textContent = tr(tr_.blurb);
   tr_.tags.forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = tr(x); m.querySelector('.chips').appendChild(c); });
-  [[t('training'), tr(tr_.years)],[t('pay'), tr_.pay],[t('demand'), tr(tr_.dem)]].forEach(([k,v]) => {
+  [[t('training'), tr(tr_.years)],[t('pay'), tr(tr_.pay)],[t('demand'), tr(tr_.dem)]].forEach(([k,v]) => {
     const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = k;
     d.append(b, v); m.querySelector('.facts').appendChild(d);
   });
@@ -688,12 +728,18 @@ const GEAR = {
   heavy: ['steel toe work boots','high visibility vest','hard hat','safety glasses','work gloves'],
   ironworker: ['ironworker tool belt','spud wrench','hard hat','fall protection harness','steel toe work boots'],
   millwright: ['dial indicator set','machinist tool set','feeler gauge set','torque wrench','laser alignment'],
-  cook: ['chef knife set','non-slip kitchen shoes','chef uniform jacket','instant read thermometer','knife roll bag']
+  cook: ['chef knife set','non-slip kitchen shoes','chef uniform jacket','instant read thermometer','knife roll bag'],
+  pipefitter: ['pipe wrench set','pipe fitter wraparound','torpedo level','soapstone holder','tubing cutter'],
+  sheetmetal: ['aviation snips set','sheet metal hand seamer','sheet metal crimper','scratch awl','cordless impact driver'],
+  hdet: ['mechanic tool set metric SAE','3/4 drive socket set','torque wrench','automotive multimeter','mechanic gloves'],
+  powerline: ['lineman pliers','lineman tool bag','cable cutter','winter work gloves','headlamp'],
+  hairstylist: ['professional hair cutting shears','hairdressing comb set','professional hair clipper','barber cape','hair sectioning clips']
 };
 const COMMON_GEAR = ['CSA approved steel toe work boots','safety glasses','hard hat','work gloves','Carhartt work pants'];
+const NO_SITE_GEAR = ['cook','hairstylist'];
 const amz = q => 'https://www.amazon.ca/s?k=' + encodeURIComponent(q) + '&tag=' + encodeURIComponent(AMAZON_TAG);
 const gearTab = () => {
-  const items = (GEAR[current.key] || []).concat(COMMON_GEAR);
+  const items = (GEAR[current.key] || []).concat(NO_SITE_GEAR.includes(current.key) ? [] : COMMON_GEAR);
   const ul = document.createElement('ul');
   [...new Set(items)].forEach(q => { const li = document.createElement('li'); const a = link('🛒 ' + q.charAt(0).toUpperCase() + q.slice(1), amz(q)); a.rel = 'noopener sponsored'; li.appendChild(a); ul.appendChild(li); });
   const note = h('small', L('As an Amazon Associate I earn from qualifying purchases. Prices are the same for you.','En tant que partenaire Amazon, je réalise un bénéfice sur les achats admissibles. Les prix restent les mêmes pour toi.'));
@@ -705,7 +751,7 @@ const TABS = [
     const x = TRADES[current.key];
     return [h('h3', tr(x.n)), h('p', tr(x.blurb)), h('h4', L('A typical day','Une journée typique')), h('p', tr(x.day)),
       h('h4', L("What you'll learn","Ce que tu apprendras")), list(x.learn.map(tr)),
-      h('h4', L('Quick facts','En bref')), list([L('Apprenticeship','Apprentissage') + ' : <b>' + tr(x.years) + '</b>', t('pay') + ' : <b>' + x.pay + '</b>', t('demand') + ' : <b>' + tr(x.dem) + '</b>',
+      h('h4', L('Quick facts','En bref')), list([L('Apprenticeship','Apprentissage') + ' : <b>' + tr(x.years) + '</b>', t('pay') + ' : <b>' + tr(x.pay) + '</b>', t('demand') + ' : <b>' + tr(x.dem) + '</b>',
         L('Most of these trades are <b>Red Seal</b>, so your certificate works across Canada.','La plupart de ces métiers sont <b>Sceau rouge</b> : ton certificat est valide partout au Canada.')]),
       h('h4', L('Tickets you may need','Cartes et certificats possibles')), list(x.tickets.map(tr))];
   }],
@@ -836,7 +882,7 @@ function renderBrowse(){
     const [a, b] = picks.map(k => TRADES[k]);
     const tbl = document.createElement('table'); tbl.className = 'cmp';
     const rows = [['', a.e + ' ' + tr(a.n), b.e + ' ' + tr(b.n)],
-      [t('training'), tr(a.years), tr(b.years)], [t('pay'), a.pay, b.pay], [t('demand'), tr(a.dem), tr(b.dem)],
+      [t('training'), tr(a.years), tr(b.years)], [t('pay'), tr(a.pay), tr(b.pay)], [t('demand'), tr(a.dem), tr(b.dem)],
       [t('cmpDay'), tr(a.day), tr(b.day)], [t('cmpTags'), a.tags.map(tr).join(', '), b.tags.map(tr).join(', ')]];
     rows.forEach((r, i) => { const tr_ = tbl.insertRow(); r.forEach(v => { const c = document.createElement(i === 0 ? 'th' : 'td'); c.textContent = v; tr_.appendChild(c); }); });
     const wrap = document.createElement('div'); wrap.className = 'cmpwrap'; wrap.appendChild(tbl); box.appendChild(wrap);
