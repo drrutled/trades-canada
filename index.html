@@ -34,7 +34,7 @@
   .bar { height:10px; background:#fff4; border-radius:6px; overflow:hidden; margin-bottom:8px; }
   .bar i { display:block; height:100%; width:0; background:var(--yellow); transition:width .3s; }
   .count { font-size:.9rem; opacity:.9; margin-bottom:18px; }
-  #quiz h2 { font-size:clamp(1.5rem,4.5vw,2.1rem); margin:0 0 22px; }
+  #quiz h1 { font-size:clamp(1.5rem,4.5vw,2.1rem); margin:0 0 22px; }
   .opts { display:grid; gap:12px; }
   .opt { display:flex; align-items:center; gap:14px; text-align:left; background:#fff; color:var(--dark); border:0; border-radius:14px; padding:16px 18px; font-size:1.05rem; cursor:pointer; box-shadow:0 3px 0 #0003; transition:transform .1s, background .15s; animation:pop .25s both; }
   .opt:hover, .opt:focus-visible { transform:translateY(-2px) scale(1.01); background:#fff7d6; outline:none; }
@@ -45,7 +45,7 @@
   #result { background:var(--bg); color:var(--dark); padding:40px 20px 10px; text-align:center; }
   .match { max-width:640px; margin:0 auto; background:#fff; border-radius:20px; padding:30px 22px; box-shadow:0 6px 24px #0002; border-top:8px solid var(--red); animation:pop .4s both; }
   .match .big { font-size:4rem; }
-  .match h2 { font-size:2rem; margin:4px 0; }
+  .match h1 { font-size:2rem; margin:4px 0; }
   .match .pct { color:var(--accent); font-weight:800; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0; }
   .chip { background:#e6fbf4; color:var(--accent); border-radius:20px; padding:4px 12px; font-size:.9rem; font-weight:600; }
@@ -53,11 +53,11 @@
   .facts div { background:var(--bg); border-radius:10px; padding:10px 12px; font-size:.92rem; }
   .facts b { display:block; font-size:.78rem; text-transform:uppercase; color:#666; }
   .runners { max-width:640px; margin:22px auto 0; text-align:left; }
-  .runners h3 { text-align:center; margin-bottom:8px; }
+  .runners h2 { text-align:center; margin-bottom:8px; }
   .runner { display:flex; align-items:center; gap:10px; background:#fff; border-radius:10px; padding:10px 14px; margin-bottom:8px; box-shadow:0 1px 4px #0002; cursor:pointer; border:0; width:100%; font-size:1rem; text-align:left; }
   .runner:hover { background:#fff7d6; }
   .runner span:last-child { margin-left:auto; color:var(--accent); font-weight:700; }
-  .match h2:focus { outline:none; }
+  .match h1:focus { outline:none; }
   .cta { padding:14px 22px; font-size:1.02rem; }
   .cta { background:var(--red); color:#fff; box-shadow:0 4px 0 #3f26b8; }
   .share { background:#fff; color:var(--dark); border:2px solid #ddd; border-radius:40px; padding:10px 22px; font-weight:700; font-size:1rem; cursor:pointer; margin:12px 6px 0; }
@@ -92,33 +92,33 @@
   .retake { background:none; border:0; color:#555; text-decoration:underline; cursor:pointer; margin:14px; }
 
   #roadmap { max-width:900px; margin:0 auto; padding:40px 20px 60px; }
-  #roadmap > h2 { font-size:1.9rem; margin:0 0 6px; }
+  #roadmap > h1 { font-size:1.9rem; margin:0 0 6px; }
   .tabs { position:sticky; top:0; z-index:5; background:var(--bg); display:flex; gap:6px; flex-wrap:wrap; padding:10px 0; margin-bottom:10px; }
   .tabs button { border:2px solid #ddd; background:#fff; border-radius:20px; padding:6px 14px; cursor:pointer; font-size:.95rem; font-weight:600; }
   .tabs button[aria-selected=true] { background:var(--red); border-color:var(--red); color:#fff; }
   .provpick { display:block; margin:8px 0 4px; font-weight:600; }
   .provpick select { font-size:1rem; padding:8px 10px; border-radius:8px; border:2px solid #ddd; margin-left:6px; max-width:100%; }
-  .panel h3 { margin-top:0; }
-  .panel h4 { margin:16px 0 4px; }
+  .panel h2 { margin-top:0; }
+  .panel h3 { margin:16px 0 4px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
   .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 1px 4px #0002; }
-  .card h4 { margin:0 0 6px; }
+  .card h3 { margin:0 0 6px; }
   .card a, .panel a { color:var(--red); }
   details { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:10px; box-shadow:0 1px 4px #0002; }
   summary { cursor:pointer; font-weight:600; }
   footer { text-align:center; padding:30px 20px; font-size:.9rem; color:#555; }
   .join { max-width:640px; margin:18px auto; box-sizing:border-box; background:linear-gradient(135deg,#1c1c1c,#3a1a1a); color:#fff; border-radius:16px; padding:20px; text-align:left; box-shadow:0 6px 20px rgba(0,0,0,.2); }
-  .join h3 { margin:0 0 6px; font-size:1.25rem; } .join p { margin:0 0 12px; color:#ddd; }
+  .join h2 { margin:0 0 6px; font-size:1.25rem; } .join p { margin:0 0 12px; color:#ddd; }
   .join .perks { list-style:none; padding:0; margin:0 0 14px; display:grid; gap:6px; } .join .perks li { font-size:.95rem; }
   .join form { display:grid; gap:10px; } .join input, .join select { padding:12px; border-radius:10px; border:0; font:inherit; font-size:16px; width:100%; box-sizing:border-box; }
   .join button.go { background:#ffc800; color:#1c1c1c; border:0; border-radius:10px; padding:14px; font:inherit; font-weight:700; cursor:pointer; min-height:44px; }
-  .join h3 { font-size:1.1rem; } .join p { font-size:.95rem; }
+  .join h2 { font-size:1.1rem; } .join p { font-size:.95rem; }
   .join small { color:#bbb; }
   .pbar { height:12px; background:#444; border-radius:8px; overflow:hidden; margin:10px 0 4px; } .pbar i { display:block; height:100%; background:linear-gradient(90deg,#ffc800,#ff7a00); transition:width .4s; }
   .lvl { display:inline-block; background:#ffc800; color:#1c1c1c; font-weight:700; border-radius:20px; padding:3px 12px; font-size:.85rem; }
   /* ApprenticeHub look: charcoal, safety yellow, condensed caps */
   body { font-family:Arial,Helvetica,sans-serif; }
-  h1, h2, h3, .match h2, #roadmap > h2 { font-family:"Arial Narrow",Impact,Arial,sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  h1, h2 { font-family:"Arial Narrow",Impact,Arial,sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
   .stage { background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(243,239,230,.035) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(243,239,230,.035) 40px),radial-gradient(circle at 50% 30%,#2a2f31,var(--ink) 70%); color:var(--dark); }
   .stage h1 { font-size:clamp(2.6rem,9vw,5rem); line-height:.95; letter-spacing:-.04em; }
   .stage p, .count, .tiny { color:#d6d3cb; }
@@ -134,7 +134,10 @@
   .match { border-top:6px solid var(--yellow); }
   .match .pct { display:inline-block; background:var(--yellow); color:var(--ink); border-radius:4px; padding:2px 12px; text-transform:uppercase; }
   .match .pct:empty { display:none; }
-  .match h2, #quiz h2, #roadmap > h2 { line-height:1.05; }
+  .match h1, #quiz h1, #roadmap > h1 { line-height:1.05; }
+  .browse-wrap h1 { font-size:1.5em; } .runners h2, .panel h2 { font-size:1.17em; } .panel h3, .card h3 { font-size:1em; }
+  .tcard { display:flex; flex-direction:column; } .tcard .row { margin-top:auto; padding-top:10px; }
+  .tcard h2 { margin:0 0 6px; font-size:1em; font-family:inherit; font-weight:700; text-transform:none; letter-spacing:normal; }
   .chip { background:rgba(244,169,0,.12); color:var(--yellow); border-radius:4px; }
   .facts div, .why { background:var(--panel2); border-radius:6px; }
   .facts b { color:var(--muted); }
@@ -142,6 +145,13 @@
   .share, .lang, .toolbar button, .tcard button, .tabs button { background:transparent; color:var(--dark); border:1px solid var(--line); border-radius:4px; }
   .share:hover, .lang:hover, .toolbar button:hover, .tcard button:hover, .tabs button:hover { border-color:var(--yellow); color:var(--yellow); }
   .lang { background:var(--ink); }
+  .cta { margin-top:12px; }
+  .brand { position:absolute; top:10px; left:12px; z-index:10; display:inline-flex; align-items:center; gap:8px; color:var(--dark); text-decoration:none; font-family:"Arial Narrow",Impact,Arial,sans-serif; font-weight:900; font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; }
+  .brand img { width:30px; height:30px; display:block; }
+  .brand:hover { color:var(--yellow); }
+  #result, #roadmap, .browse-wrap { padding-top:64px; }
+  #result > .btn { margin:18px 0 8px; }
+  @media print { .brand { display:none !important; } }
   .tabs button[aria-selected=true], .tcard button.on { background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
   .provpick select, .join input, .join select { background:var(--panel2); color:var(--dark); border:1px solid var(--line); border-radius:4px; }
   .cmp th { background:var(--panel2); } .cmp th, .cmp td { border-bottom-color:var(--line); }
@@ -164,7 +174,7 @@
     .match { padding:22px 14px; }
     #result { padding:56px 14px 10px; }
     #roadmap, .browse-wrap { padding-left:14px; padding-right:14px; }
-    #roadmap > h2 { font-size:1.5rem; line-height:1.25; }
+    #roadmap > h1 { font-size:1.5rem; line-height:1.25; }
     .provpick select { display:block; width:100%; margin:6px 0 0; min-height:46px; font-size:16px; }
     .toolbar button, .tabs button, .tcard button, .share, .retake, .runner { min-height:44px; }
     .toolbar { flex-direction:column; align-items:flex-start; }
@@ -174,7 +184,7 @@
     .browse-wrap .grid { grid-template-columns:1fr 1fr; gap:10px; }
     .tcard { padding:12px; }
     .tcard p { display:none; }
-    .tcard h4 { font-size:.95rem; min-height:2.6em; }
+    .tcard h2 { font-size:.95rem; min-height:2.6em; }
     .tcard .row { flex-direction:column; }
     .check li { padding:12px; }
     .check input { width:24px; height:24px; }
@@ -189,8 +199,12 @@
 <body>
 
 <noscript><p style="padding:20px;text-align:center">This site needs JavaScript. / Ce site nécessite JavaScript.</p></noscript>
+<header class="topbar">
+<a class="brand" href="./" id="brand"><img src="icon.svg" alt=""><span data-i="brand"></span></a>
 <button class="lang" id="lang" type="button"></button>
+</header>
 
+<main id="main">
 <header class="stage" id="intro">
   <div class="emoji-row" aria-hidden="true">⚡ 🔧 🪚 🔥 🚜</div>
   <h1 data-i="introTitle"></h1>
@@ -200,20 +214,20 @@
   <div class="tiny" data-i="introTiny"></div>
 </header>
 
-<main class="stage" id="quiz-stage" hidden>
+<section class="stage" id="quiz-stage" hidden>
   <div id="quiz" aria-live="polite">
     <div class="bar"><i id="bar"></i></div>
     <div class="count" id="count"></div>
-    <h2 id="q"></h2>
+    <h1 id="q"></h1>
     <div class="opts" id="opts"></div>
     <button class="back" id="back" data-i="back"></button>
   </div>
-</main>
+</section>
 
 <section id="browse" hidden>
   <div class="browse-wrap">
     <button class="linkbtn dark" id="browse-back" data-i="browseBack"></button>
-    <h2 data-i="browseTitle"></h2>
+    <h1 data-i="browseTitle"></h1>
     <p data-i="browseSub"></p>
     <div class="grid" id="browse-grid"></div>
     <div id="compare"></div>
@@ -223,13 +237,15 @@
 <section id="result" hidden></section>
 
 <section id="roadmap" hidden>
-  <h2 id="rm-title"></h2>
+  <h1 id="rm-title"></h1>
   <p data-i="rmSub"></p>
   <div class="toolbar"><button type="button" id="to-results" data-i="toResults"></button><button type="button" id="print" data-i="print"></button></div>
   <label class="provpick"><span data-i="provLabel"></span> <select id="prov"></select></label>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panels"></div>
 </section>
+
+</main>
 
 <footer id="foot" hidden data-i="footer"></footer>
 
@@ -276,6 +292,8 @@ const UI = {
   shareText: p("I got {t} on the Find Your Trade quiz! What's yours?", "J'ai obtenu {t} au quiz Trouve ton métier! Et toi?"),
   alsoFit: p("Also a great fit", "Aussi un bon choix"),
   retake: p("↺ Retake the quiz", "↺ Refaire le quiz"),
+  takeQuiz: p("Take the quiz yourself →", "Fais le quiz toi aussi →"),
+  brand: p("Find Your Trade", "Trouve ton métier"),
   rmTitle: p("Your roadmap: {t}", "Ta feuille de route : {t}"),
   rmSub: p("Everything you need to go from \"interested\" to \"hired\".", "Tout ce qu'il faut pour passer de « intéressé » à « embauché »."),
   provLabel: p("📍 Your province or territory:", "📍 Ta province ou ton territoire :"),
@@ -582,7 +600,7 @@ function finish(){
   view = 'result'; track('result-' + top);
   renderResult(); show(['result']);
   window.scrollTo(0,0);
-  $('result').querySelector('h2').focus();
+  $('result').querySelector('h1').focus();
 }
 
 function renderResult(){
@@ -590,10 +608,10 @@ function renderResult(){
   const tr_ = TRADES[key];
   const r = $('result'); r.innerHTML = '';
   const m = document.createElement('div'); m.className = 'match';
-  m.innerHTML = '<div></div><div class="big"></div><h2 tabindex="-1"></h2><div class="pct"></div><p class="blurb"></p><div class="chips"></div><div class="facts"></div>';
+  m.innerHTML = '<div></div><div class="big"></div><h1 tabindex="-1"></h1><div class="pct"></div><p class="blurb"></p><div class="chips"></div><div class="facts"></div>';
   m.children[0].textContent = t('topMatch');
   m.querySelector('.big').textContent = tr_.e;
-  m.querySelector('h2').textContent = tr(tr_.n);
+  m.querySelector('h1').textContent = tr(tr_.n);
   if (pct) m.querySelector('.pct').textContent = t('match', { n:pct });
   m.querySelector('.blurb').textContent = tr(tr_.blurb);
   tr_.tags.forEach(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = tr(x); m.querySelector('.chips').appendChild(c); });
@@ -622,7 +640,7 @@ function renderResult(){
 
   if (runners.length) {
     const run = document.createElement('div'); run.className = 'runners';
-    run.appendChild(h('h3', t('alsoFit')));
+    run.appendChild(h('h2', t('alsoFit')));
     runners.forEach(([k,pc]) => {
       const b = document.createElement('button'); b.className = 'runner';
       b.append(h('span', TRADES[k].e), h('span', tr(TRADES[k].n)), h('span', pc + '%'));
@@ -646,7 +664,7 @@ function renderResult(){
     r.appendChild(d);
   }
   r.appendChild(joinCard());
-  const rt = document.createElement('button'); rt.className = 'retake'; rt.textContent = t('retake');
+  const rt = document.createElement('button'); rt.className = lastResult.pct ? 'retake' : 'btn'; rt.textContent = t(lastResult.pct ? 'retake' : 'takeQuiz');
   rt.onclick = () => $('start').click();
   r.appendChild(rt);
 }
@@ -666,16 +684,16 @@ function joinCard(){
   const pr = getProfile();
   if (pr) {
     const b = progressBits();
-    c.innerHTML = '<h3></h3><span class="lvl"></span><div class="pbar"><i></i></div><small></small>';
-    c.querySelector('h3').textContent = L('Hey ' + pr.name + ' 👋','Salut ' + pr.name + ' 👋');
+    c.innerHTML = '<h2></h2><span class="lvl"></span><div class="pbar"><i></i></div><small></small>';
+    c.querySelector('h2').textContent = L('Hey ' + pr.name + ' 👋','Salut ' + pr.name + ' 👋');
     c.querySelector('.lvl').textContent = '🏅 ' + tr(LEVELS[b.lv]);
     c.querySelector('.pbar i').style.width = b.pct + '%';
     c.querySelector('small').textContent = L(b.n + ' of ' + b.tot + ' steps done — keep going to unlock the next level.', b.n + ' étapes sur ' + b.tot + ' — continue pour passer au niveau suivant.');
     c.dataset.live = '1';
     return c;
   }
-  c.innerHTML = '<h3></h3><p></p><button class="go open" type="button"></button><div class="jx" hidden><ul class="perks"></ul><form><input name="name" required autocomplete="given-name"><input name="email" type="email" required autocomplete="email"><select name="stage"></select><button class="go" type="submit"></button><small></small></form></div>';
-  c.querySelector('h3').textContent = L('🔥 Join Find Your Trade','🔥 Rejoins Trouve ton métier');
+  c.innerHTML = '<h2></h2><p></p><button class="go open" type="button"></button><div class="jx" hidden><ul class="perks"></ul><form><input name="name" required autocomplete="given-name"><input name="email" type="email" required autocomplete="email"><select name="stage"></select><button class="go" type="submit"></button><small></small></form></div>';
+  c.querySelector('h2').textContent = L('🔥 Join Find Your Trade','🔥 Rejoins Trouve ton métier');
   c.querySelector('p').textContent = L('Grad? Get your free Grad Starter Pack: saved plan, levels, funding alerts.','Diplômé? Reçois ta trousse de départ gratuite : plan sauvegardé, niveaux, alertes de financement.');
   const ob = c.querySelector('.open'); ob.textContent = L('Join free →','Rejoindre gratuitement →');
   ob.onclick = () => { c.querySelector('.jx').hidden = false; ob.hidden = true; c.querySelector('input').focus(); };
@@ -683,6 +701,7 @@ function joinCard(){
     .forEach(x => { const li = document.createElement('li'); li.textContent = x; c.querySelector('.perks').appendChild(li); });
   const f = c.querySelector('form');
   f.name.placeholder = L('First name','Prénom'); f.email.placeholder = L('Email','Courriel');
+  f.name.setAttribute('aria-label', f.name.placeholder); f.email.setAttribute('aria-label', f.email.placeholder); f.stage.setAttribute('aria-label', L('Where are you at?','Où en es-tu?'));
   [['', L('Where are you at?','Où en es-tu?')], ['hs', L('Finishing high school','Fin du secondaire')], ['grad', L('Just graduated','Récemment diplômé')], ['change', L('Changing careers','Changement de carrière')], ['other', L('Other','Autre')]]
     .forEach(([v, tx]) => { const o = document.createElement('option'); o.value = v; o.textContent = tx; f.stage.appendChild(o); });
   f.querySelector('button').textContent = L('Get my Grad Starter Pack →','Obtenir ma trousse de départ →');
@@ -704,7 +723,7 @@ const authBlock = () => {
   const pv = PROVINCES[current.prov];
   const c = document.createElement('div'); c.className = 'card';
   if (!pv) { c.appendChild(h('p', t('pickProv'))); return c; }
-  c.appendChild(h('h4', tr(pv.n)));
+  c.appendChild(h('h3', tr(pv.n)));
   c.appendChild(link(pv.auth, pv.url || search(pv.auth + ' ' + tr(pv.n) + ' ' + L('apprenticeship','apprentissage'))));
   return c;
 };
@@ -762,20 +781,20 @@ const gearTab = () => {
   const ul = document.createElement('ul');
   [...new Set(items)].forEach(q => { const li = document.createElement('li'); const a = link('🛒 ' + q.charAt(0).toUpperCase() + q.slice(1), amz(q)); a.rel = 'noopener sponsored'; li.appendChild(a); ul.appendChild(li); });
   const note = h('small', L('As an Amazon Associate I earn from qualifying purchases. Prices are the same for you.','En tant que partenaire Amazon, je réalise un bénéfice sur les achats admissibles. Les prix restent les mêmes pour toi.'));
-  return [h('h3', L('Gear for ' + tr(TRADES[current.key].n),'Équipement : ' + tr(TRADES[current.key].n))), h('p', L('Starter tools and safety gear apprentices commonly buy. Check what your employer or school supplies first, and ask what brands they require.','Outils de base et équipement de sécurité souvent achetés par les apprentis. Vérifie d\'abord ce que fournit ton employeur ou ton école.')), ul, note];
+  return [h('h2', L('Gear for ' + tr(TRADES[current.key].n),'Équipement : ' + tr(TRADES[current.key].n))), h('p', L('Starter tools and safety gear apprentices commonly buy. Check what your employer or school supplies first, and ask what brands they require.','Outils de base et équipement de sécurité souvent achetés par les apprentis. Vérifie d\'abord ce que fournit ton employeur ou ton école.')), ul, note];
 };
 
 const TABS = [
   ['trade', p("Your trade","Ton métier"), () => {
     const x = TRADES[current.key];
-    return [h('h3', tr(x.n)), h('p', tr(x.blurb)), h('h4', L('A typical day','Une journée typique')), h('p', tr(x.day)),
-      h('h4', L("What you'll learn","Ce que tu apprendras")), list(x.learn.map(tr)),
-      h('h4', L('Quick facts','En bref')), list([L('Apprenticeship','Apprentissage') + ' : <b>' + tr(x.years) + '</b>', t('pay') + ' : <b>' + tr(x.pay) + '</b>', t('demand') + ' : <b>' + tr(x.dem) + '</b>',
+    return [h('h2', tr(x.n)), h('p', tr(x.blurb)), h('h3', L('A typical day','Une journée typique')), h('p', tr(x.day)),
+      h('h3', L("What you'll learn","Ce que tu apprendras")), list(x.learn.map(tr)),
+      h('h3', L('Quick facts','En bref')), list([L('Apprenticeship','Apprentissage') + ' : <b>' + tr(x.years) + '</b>', t('pay') + ' : <b>' + tr(x.pay) + '</b>', t('demand') + ' : <b>' + tr(x.dem) + '</b>',
         L('Most of these trades are <b>Red Seal</b>, so your certificate works across Canada.','La plupart de ces métiers sont <b>Sceau rouge</b> : ton certificat est valide partout au Canada.')]),
-      h('h4', L('Tickets you may need','Cartes et certificats possibles')), list(x.tickets.map(tr))];
+      h('h3', L('Tickets you may need','Cartes et certificats possibles')), list(x.tickets.map(tr))];
   }],
-  ['steps', p("Next steps","Prochaines étapes"), () => [h('h3', L('Your step-by-step plan','Ton plan étape par étape')), h('p', L('Tick things off as you go. Your progress is saved on this device.','Coche au fur et à mesure. Ta progression est sauvegardée sur cet appareil.')), checklist(), joinCard()]],
-  ['req', p("Requirements","Exigences"), () => [h('h3', L('What you need to start','Ce qu\'il faut pour commencer')), list([
+  ['steps', p("Next steps","Prochaines étapes"), () => [h('h2', L('Your step-by-step plan','Ton plan étape par étape')), h('p', L('Tick things off as you go. Your progress is saved on this device.','Coche au fur et à mesure. Ta progression est sauvegardée sur cet appareil.')), checklist(), joinCard()]],
+  ['req', p("Requirements","Exigences"), () => [h('h2', L('What you need to start','Ce qu\'il faut pour commencer')), list([
     L("Usually a high school diploma or equivalent (some trades accept Grade 10–12).","Habituellement un diplôme d'études secondaires ou l'équivalent (certains métiers acceptent de la 10e à la 12e année)."),
     L("Minimum age is typically 16 (varies by province).","L'âge minimum est généralement de 16 ans (varie selon la province)."),
     L("Some trades need math, science, or a driver's licence.","Certains métiers exigent des maths, des sciences ou un permis de conduire."),
@@ -783,18 +802,18 @@ const TABS = [
     L("Requirements vary by province — check your provincial apprenticeship authority.","Les exigences varient selon la province — vérifie auprès de ton organisme provincial.")].concat(provNote())), authBlock()]],
   ['school', p("School","École"), () => {
     const x = TRADES[current.key], pv = PROVINCES[current.prov];
-    return [h('h3', L('Learning the trade','Apprendre le métier')), list([
+    return [h('h2', L('Learning the trade','Apprendre le métier')), list([
       L("<b>Pre-apprenticeship programs</b> at colleges let you try a trade and build skills before you're hired.","Les <b>programmes de préapprentissage</b> des collèges te permettent d'essayer un métier avant d'être embauché."),
       L("<b>Apprenticeship:</b> about 80–90% paid on-the-job training, plus several weeks of technical school each year.","<b>Apprentissage :</b> environ 80 à 90 % de formation payée en milieu de travail, plus quelques semaines d'école technique par année."),
       L("<b>Finish:</b> ","<b>Durée :</b> ") + tr(x.years) + L(" for this trade, then write your certification exam."," pour ce métier, puis tu passes l'examen de certification."),
       L("<b>Red Seal:</b> pass the exam to work in any province or territory.","<b>Sceau rouge :</b> réussis l'examen pour travailler dans toute province ou tout territoire.")]),
-      h('h4', L('Find programs near you','Trouve des programmes près de toi')),
+      h('h3', L('Find programs near you','Trouve des programmes près de toi')),
       linkList([[L('Search: ' + tr(x.n) + ' programs','Rechercher : programmes en ' + tr(x.n)) + (pv ? ' – ' + tr(pv.n) : ''),
         search(tr(x.n) + ' ' + L('apprenticeship pre-apprenticeship college program','apprentissage préapprentissage collège programme') + ' ' + (pv ? tr(pv.n) : 'Canada'))]]),
       authBlock()];
   }],
   ['gear', p("Gear","Équipement"), gearTab],
-  ['funding', p("Funding","Financement"), () => [h('h3', L('Money to help you get started','De l\'aide financière pour commencer')), list([
+  ['funding', p("Funding","Financement"), () => [h('h2', L('Money to help you get started','De l\'aide financière pour commencer')), list([
     L("Apprenticeship Incentive Grant and Apprenticeship Completion Grant (federal).","Subvention incitative aux apprentis et subvention d'achèvement de la formation d'apprenti (fédérales)."),
     L("Employment Insurance (EI) while you're in school.","Assurance-emploi (AE) pendant tes périodes d'école."),
     L("Canada Apprentice Loans (interest-free) and tool grants.","Prêts canadiens aux apprentis (sans intérêt) et subventions pour outils."),
@@ -803,42 +822,42 @@ const TABS = [
     L("Ask your provincial apprenticeship authority which grants apply to you.","Demande à ton organisme provincial quelles subventions s'appliquent à toi.")]), authBlock()]],
   ['jobs', p("Jobs","Emplois"), () => {
     const x = TRADES[current.key], pv = PROVINCES[current.prov];
-    return [h('h3', L('Finding an employer (sponsor)','Trouver un employeur (parrain)')), list([
+    return [h('h2', L('Finding an employer (sponsor)','Trouver un employeur (parrain)')), list([
       L("An apprenticeship needs an employer who hires and trains you.","Un apprentissage exige un employeur qui t'embauche et te forme."),
       L("Local unions and training centres.","Syndicats et centres de formation de ta région."),
       L("Pre-apprenticeship programs that connect you with employers.","Programmes de préapprentissage qui te mettent en contact avec des employeurs."),
       L("Contact local contractors directly with a short resume.","Contacte directement des entrepreneurs locaux avec un court CV.")]),
-      h('h4', L('Live job searches','Recherches d\'emploi en direct')),
+      h('h3', L('Live job searches','Recherches d\'emploi en direct')),
       linkList([[L('Job Bank: ','Guichet-Emplois : ') + tr(x.q) + (pv ? ' – ' + tr(pv.n) : ''), jobBank(tr(x.q), pv)]])];
   }],
   ['unions', p("Unions","Syndicats"), () => {
     const x = TRADES[current.key], pv = PROVINCES[current.prov];
-    const out = [h('h3', L('Union or non-union?','Syndiqué ou non?')), list([
+    const out = [h('h2', L('Union or non-union?','Syndiqué ou non?')), list([
       L("<b>Union:</b> structured training, set wage scales, benefits and pensions, and hiring halls that place you on jobs.","<b>Syndiqué :</b> formation structurée, échelles salariales, avantages sociaux, régimes de retraite et bureaux de placement."),
       L("<b>Non-union (open shop):</b> you apply directly to employers; pay and benefits vary by company.","<b>Non syndiqué :</b> tu postules directement auprès des employeurs; salaire et avantages varient selon l'entreprise."),
       L("Visit a union hall or training centre — many hold intake days or info sessions.","Visite un local syndical ou un centre de formation — plusieurs tiennent des journées d'accueil."),
       L("Either route leads to the same certification.","Les deux voies mènent à la même certification.")])];
-    if (x.unions.length) { out.push(h('h4', L('Unions for ','Syndicats pour ') + tr(x.n))); out.push(linkList(x.unions)); }
+    if (x.unions.length) { out.push(h('h3', L('Unions for ','Syndicats pour ') + tr(x.n))); out.push(linkList(x.unions)); }
     else out.push(h('p', L('This trade is mostly non-union. Look for employers and training programs directly.','Ce métier est surtout non syndiqué. Cherche directement des employeurs et des programmes de formation.')));
     out.push(linkList([[L('Find a local union hall','Trouver un local syndical') + (pv ? ' – ' + tr(pv.n) : ''), search(tr(x.n) + ' ' + L('union local training centre','syndicat local centre de formation') + ' ' + (pv ? tr(pv.n) : 'Canada'))]]));
     return out;
   }],
-  ['talk', p("Talk to someone","Parler à quelqu'un"), () => [h('h3', L('Talk to a real person','Parle à une vraie personne')),
+  ['talk', p("Talk to someone","Parler à quelqu'un"), () => [h('h2', L('Talk to a real person','Parle à une vraie personne')),
     h('p', L("The best way to know if a trade is right for you is to talk to someone doing it.","Le meilleur moyen de savoir si un métier te convient est de parler à quelqu'un qui l'exerce.")),
-    h('h4', L('Where to start','Par où commencer')),
+    h('h3', L('Where to start','Par où commencer')),
     list([L("Ask family, neighbours, teachers or coaches who they know in the trade.","Demande à ta famille, tes voisins, tes enseignants ou entraîneurs qui ils connaissent dans le métier."),
       L("Ask your school guidance counsellor about co-op or dual-credit programs.","Demande à ton conseiller en orientation des programmes d'alternance travail-études ou de double reconnaissance."),
       L("Go to a trade show, open house or union info session and ask questions.","Va à un salon des métiers, une journée portes ouvertes ou une séance d'information syndicale et pose des questions.")]),
     linkList([["Skills Canada – " + L('competitions, events and resources for youth','compétitions, événements et ressources pour les jeunes'), L('https://www.skillscanada.com','https://www.skillscanada.com')]]),
-    h('h4', L('Questions to ask','Questions à poser')),
+    h('h3', L('Questions to ask','Questions à poser')),
     list([L("What does a normal day look like?","À quoi ressemble une journée normale?"),
       L("What do you wish you'd known before starting?","Qu'aurais-tu aimé savoir avant de commencer?"),
       L("How did you find your first employer?","Comment as-tu trouvé ton premier employeur?"),
       L("What's hard about the job, and what's great about it?","Qu'est-ce qui est difficile dans le métier, et qu'est-ce qui est formidable?")])]],
-  ['register', p("Register","Inscription"), () => [h('h3', L('Register as an apprentice','T\'inscrire comme apprenti')),
+  ['register', p("Register","Inscription"), () => [h('h2', L('Register as an apprentice','T\'inscrire comme apprenti')),
     h('p', L("Once hired, you and your employer register with your province or territory's apprenticeship office.","Une fois embauché, toi et ton employeur vous inscrivez auprès du bureau d'apprentissage de ta province ou de ton territoire.")), authBlock()]],
   ['faq', p("FAQ","FAQ"), () => {
-    const out = [h('h3', L('Frequently asked questions','Questions fréquentes'))];
+    const out = [h('h2', L('Frequently asked questions','Questions fréquentes'))];
     [[L("Do I get paid while training?","Suis-je payé pendant ma formation?"), L("Yes. Apprentices earn wages, which increase as you progress.","Oui. Les apprentis reçoivent un salaire qui augmente au fil de leur progression.")],
      [L("Can newcomers to Canada work in the trades?","Les nouveaux arrivants peuvent-ils travailler dans les métiers?"), L("Yes. Foreign credentials can be assessed by the provincial apprenticeship authority; you may need a work permit.","Oui. Les titres étrangers peuvent être évalués par l'organisme provincial d'apprentissage; un permis de travail peut être nécessaire.")],
      [L("Are trades open to women?","Les métiers sont-ils ouverts aux femmes?"), L("Absolutely. Many programs and grants support women in the trades.","Absolument. De nombreux programmes et subventions soutiennent les femmes dans les métiers.")],
@@ -887,7 +906,7 @@ function renderBrowse(){
   const g = $('browse-grid'); g.innerHTML = '';
   Object.entries(TRADES).forEach(([k, x]) => {
     const c = document.createElement('div'); c.className = 'card tcard';
-    c.append(h('div', x.e), h('h4', tr(x.n)), h('p', tr(x.blurb)));
+    c.append(h('div', x.e), h('h2', tr(x.n)), h('p', tr(x.blurb)));
     c.firstChild.className = 'big';
     const row = document.createElement('div'); row.className = 'row';
     const o = h('button', t('open')); o.onclick = () => { origin = 'browse'; openRoadmap(k); };
@@ -903,7 +922,7 @@ function renderBrowse(){
     const rows = [['', a.e + ' ' + tr(a.n), b.e + ' ' + tr(b.n)],
       [t('training'), tr(a.years), tr(b.years)], [t('pay'), tr(a.pay), tr(b.pay)], [t('demand'), tr(a.dem), tr(b.dem)],
       [t('cmpDay'), tr(a.day), tr(b.day)], [t('cmpTags'), a.tags.map(tr).join(', '), b.tags.map(tr).join(', ')]];
-    rows.forEach((r, i) => { const tr_ = tbl.insertRow(); r.forEach(v => { const c = document.createElement(i === 0 ? 'th' : 'td'); c.textContent = v; tr_.appendChild(c); }); });
+    rows.forEach((r, i) => { const tr_ = tbl.insertRow(); r.forEach((v, j) => { const c = document.createElement((i === 0) !== (j === 0) ? 'th' : 'td'); if (c.tagName === 'TH') c.scope = i === 0 ? 'col' : 'row'; c.textContent = v; tr_.appendChild(c); }); });
     const wrap = document.createElement('div'); wrap.className = 'cmpwrap'; wrap.appendChild(tbl); box.appendChild(wrap);
   }
 }
