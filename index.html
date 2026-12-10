@@ -12,10 +12,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Find Your Trade">
-<meta name="theme-color" content="#6d4aff">
+<meta name="theme-color" content="#171a1c">
 <meta name="description" content="Take a 2-minute quiz to find the skilled trade that fits you, then get your roadmap: school, funding, jobs and unions.">
 <style>
-  :root { --red:#6d4aff; --dark:#1f2933; --bg:#f4f1ff; --accent:#0a8f6a; --yellow:#ffd23f; }
+  :root { color-scheme:dark; --red:#f4a900; --dark:#f3efe6; --bg:#171a1c; --panel:#202426; --panel2:#2a2f31; --line:rgba(243,239,230,.13); --muted:#a7aaa8; --accent:#83b49a; --yellow:#f4a900; --ink:#171a1c; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--dark); background:var(--bg); line-height:1.6; }
@@ -116,25 +116,44 @@
   .join small { color:#bbb; }
   .pbar { height:12px; background:#444; border-radius:8px; overflow:hidden; margin:10px 0 4px; } .pbar i { display:block; height:100%; background:linear-gradient(90deg,#ffc800,#ff7a00); transition:width .4s; }
   .lvl { display:inline-block; background:#ffc800; color:#1c1c1c; font-weight:700; border-radius:20px; padding:3px 12px; font-size:.85rem; }
-  /* fresh student look */
-  body { font-family:'Poppins','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; }
-  .stage h1 { font-weight:800; letter-spacing:-.02em; text-shadow:0 3px 0 #0003; }
-  .emoji-row span, .emoji-row { display:inline-block; animation:bob 3s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
-  .btn { box-shadow:0 5px 0 #c79a00, 0 10px 24px #0003; }
-  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 #c79a00; }
-  .opt { border-radius:18px; box-shadow:0 4px 0 #1b0f6655; }
-  .opt:hover, .opt:focus-visible { background:#fff3b8; }
-  .match { border-top:0; border-radius:26px; box-shadow:0 12px 40px #6d4aff40; position:relative; overflow:hidden; }
-  .match::before { content:''; position:absolute; inset:0 0 auto 0; height:10px; background:linear-gradient(90deg,#ff5fa2,#6d4aff,#27d3c3); }
-  .match h2 { font-weight:800; }
-  .match .pct { display:inline-block; background:var(--accent); color:#fff; border-radius:20px; padding:2px 14px; }
-  .facts div { background:#f4f1ff; border-radius:14px; }
-  .join { background:linear-gradient(135deg,#2b1a8f,#6d4aff 60%,#ff5fa2); }
-  .tabs button { border-radius:24px; }
-  .runner, .check li { border-radius:14px; }
-  .runner:hover { background:#fff3b8; }
-  #result { background:linear-gradient(#f4f1ff,#fff); }
+  /* ApprenticeHub look: charcoal, safety yellow, condensed caps */
+  body { font-family:Arial,Helvetica,sans-serif; }
+  h1, h2, h3, .match h2, #roadmap > h2 { font-family:"Arial Narrow",Impact,Arial,sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  .stage { background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(243,239,230,.035) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(243,239,230,.035) 40px),radial-gradient(circle at 50% 30%,#2a2f31,var(--ink) 70%); color:var(--dark); }
+  .stage h1 { font-size:clamp(2.6rem,9vw,5rem); line-height:.95; letter-spacing:-.04em; }
+  .stage p, .count, .tiny { color:#d6d3cb; }
+  .btn, .cta, .join button.go { background:var(--yellow); color:var(--ink); border-radius:4px; text-transform:uppercase; letter-spacing:.06em; font-weight:900; box-shadow:0 4px 0 #8a6000; }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #8a6000; }
+  .bar { background:var(--line); border-radius:2px; }
+  .opt { background:var(--panel); color:var(--dark); border:1px solid var(--line); border-left:4px solid var(--yellow); border-radius:6px; box-shadow:none; }
+  .opt:hover, .opt:focus-visible { background:var(--panel2); border-color:var(--yellow); }
+  .back, .linkbtn { color:var(--yellow); }
+  .linkbtn.dark { color:var(--yellow); }
+  #result { background:var(--bg); }
+  .match, .runner, .check li, .card, details, .cmp { background:var(--panel); color:var(--dark); border:1px solid var(--line); border-radius:8px; box-shadow:none; }
+  .match { border-top:6px solid var(--yellow); }
+  .match .pct { display:inline-block; background:var(--yellow); color:var(--ink); border-radius:4px; padding:2px 12px; text-transform:uppercase; }
+  .match .pct:empty { display:none; }
+  .match h2, #quiz h2, #roadmap > h2 { line-height:1.05; }
+  .chip { background:rgba(244,169,0,.12); color:var(--yellow); border-radius:4px; }
+  .facts div, .why { background:var(--panel2); border-radius:6px; }
+  .facts b { color:var(--muted); }
+  .runner:hover { background:var(--panel2); border-color:var(--yellow); }
+  .share, .lang, .toolbar button, .tcard button, .tabs button { background:transparent; color:var(--dark); border:1px solid var(--line); border-radius:4px; }
+  .share:hover, .lang:hover, .toolbar button:hover, .tcard button:hover, .tabs button:hover { border-color:var(--yellow); color:var(--yellow); }
+  .lang { background:var(--ink); }
+  .tabs button[aria-selected=true], .tcard button.on { background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
+  .provpick select, .join input, .join select { background:var(--panel2); color:var(--dark); border:1px solid var(--line); border-radius:4px; }
+  .cmp th { background:var(--panel2); } .cmp th, .cmp td { border-bottom-color:var(--line); }
+  .card a, .panel a, details a { color:var(--yellow); }
+  .mrow i { background:var(--yellow); }
+  .retake, footer { color:var(--muted); }
+  .join { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--yellow); border-radius:8px; }
+  .join p { color:#d6d3cb; } .join small { color:var(--muted); }
+  .pbar { background:var(--panel2); } .pbar i { background:var(--yellow); }
+  .lvl { background:var(--yellow); color:var(--ink); border-radius:4px; }
+  button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline-color:var(--yellow); }
+  @media print { body, #result, .match, .card, details { background:#fff !important; color:#000 !important; } }
   @media (max-width:600px) {
     .lang { top:max(10px,env(safe-area-inset-top)); right:10px; padding:8px 14px; }
     .emoji-row { font-size:1.9rem; letter-spacing:.2rem; }
